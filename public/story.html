@@ -160,7 +160,7 @@ function render() {
   <section class="reveal"><div class="quote"><p class="serif">${esc(t.quote)}</p><a class="btn red" href="${join}">${esc(t.start)}</a></div></section>
   <footer>
     <p>${esc(t.ai)}</p>
-    <p>Lina &amp; Daichi LLC · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a>${lang === 'ja' ? ' · <a href="/tokushoho.html">特定商取引法に基づく表記</a>' : ''} · dvu@linadaichiagency.com</p>
+    <p><a href="/blog?lang=${lang}">${lang === 'ja' ? 'ブログ' : 'Blog'}</a> · Lina &amp; Daichi LLC · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/disclaimer.html">Disclaimer</a>${lang === 'ja' ? ' · <a href="/tokushoho.html">特定商取引法に基づく表記</a>' : ''} · dvu@linadaichiagency.com</p>
   </footer>`;
   document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lang = b.dataset.l; render(); });
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 }) : null;

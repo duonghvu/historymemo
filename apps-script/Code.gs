@@ -116,7 +116,8 @@ function setup() {
 function doGet() { return json_({ ok: true, app: 'historymemo' }); }
 
 // No script lock: read-only screens, and page-visit / exit-survey rows (appendRow is safe without it).
-const READ_ONLY = { storytellers: 1, questions: 1, prompt: 1, bookData: 1, analytics: 1, visit: 1, exitSurvey: 1 };
+const READ_ONLY = { storytellers: 1, questions: 1, prompt: 1, bookData: 1, analytics: 1, visit: 1, exitSurvey: 1,
+                    blogList: 1, blogPost: 1, blogAdmin: 1, blogGet: 1, blogSave: 1, blogGenerate: 1 };  // blog: Blog.gs
 
 function doPost(e) {
   let req;
@@ -482,7 +483,7 @@ const SERVER = {
   visit(req) {
     const c = (v, n) => clean_(v, n);
     statsTab_(TAB_VISITS, VISIT_HEAD).appendRow([new Date().toISOString(), c(req.day, 10), c(req.page, 30), c(req.src, 40),
-      c(req.lang, 5), c(req.country, 4), c(req.device, 10), c(req.ref, 60), c(req.visitor, 12)]);
+      c(req.lang, 5), c(req.country, 4), c(req.device, 10), c(req.ref, 60), c(req.visitor, 12), c(req.path, 90)]);
     return { ok: true };
   },
 
@@ -550,7 +551,7 @@ function joinSheet_() {
 const TAB_VISITS = 'Visits';
 const TAB_EXIT = 'Exit survey';
 const VISIT_HEAD = ['Time (UTC)', 'Day', 'Page', 'Source (QR / link)', 'Language', 'Country', 'Device', 'Came from',
-                    'Visitor (anonymous, changes daily)'];
+                    'Visitor (anonymous, changes daily)', 'Blog article'];
 const EXIT_HEAD = ['Time (UTC)', 'Page', 'Language', 'Country', 'Reason', 'In their words', 'Email (agreed to 1 reminder)',
                    'Remind on', 'Reminded', 'Source'];
 const EXIT_REASONS = ['cost', 'trust', 'noneed', 'later', 'other'];
@@ -565,6 +566,8 @@ function statsTab_(name, head) {
     sh = ss.insertSheet(name);
     sh.getRange(1, 1, 1, head.length).setValues([head]);
     sh.setFrozenRows(1);
+  } else if (sh.getRange(1, head.length).getValue() !== head[head.length - 1]) {
+    sh.getRange(1, 1, 1, head.length).setValues([head]);     // a column was added in a newer version
   }
   return sh;
 }
@@ -601,6 +604,7 @@ function analytics_(since) {
     views: visits.length, visitors: visitorsOn(''), daily,
     pages: tally(visits, r => r[2]), sources: tally(visits, r => r[3]), countries: tally(visits, r => r[5]),
     devices: tally(visits, r => r[6]), referrers: tally(visits, r => r[7]), languages: tally(visits, r => r[4]),
+    blog: tally(visits.filter(r => r[2] === 'blog' && r[9]), r => r[9]),
     funnel: { storyVisitors: visitorsOn('story'), joinVisitors: visitorsOn('join'), signups: signups.length,
               trialsStarted: trials.filter(t => t.stories > 0).length, trialsDone: trials.filter(t => t.done).length },
     signups: { count: signups.length, sources: tally(signups, r => r[9]), wouldBuy: tally(signups, r => r[8]),
@@ -1265,6 +1269,7 @@ function transcribePending_(st, max) {
 
 function hourly() {
   withLock_(() => { try { remindExit_(); } catch (err) { Logger.log('exit reminders: ' + err); } });
+  if (typeof blogDaily_ === 'function') { try { blogDaily_(); } catch (err) { Logger.log('blog: ' + err); } }   // Blog.gs
   listSt_().forEach(st => withLock_(() => {
     // Before the reminder: unfinished uploads → transcripts → maybe a follow-up → family questions from the Sheet.
     try { checkUploads_(getSt_(st.id) || st); } catch (err) { Logger.log(`uploads ${st.id}: ${err}`); }

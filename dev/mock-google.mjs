@@ -112,6 +112,7 @@ export function createMockGoogle(projectDir, dataDir) {
         getValues: () => { const r = rows(); return Array.from({ length: nr }, (_, i) => Array.from({ length: nc }, (_, j) => ((r[row - 1 + i] || [])[col - 1 + j] ?? ''))); },
         setValues: v => { const r = rows(); v.forEach((vr, i) => { const t = (r[row - 1 + i] = r[row - 1 + i] || []); vr.forEach((x, j) => { while (t.length < col - 1 + j) t.push(''); t[col - 1 + j] = x; }); }); setRows(r); },
         setValue: x => range(row, col).setValues([[x]]),
+        getValue: () => range(row, col).getValues()[0][0],
       });
       const api = {
         getName: () => cur,
@@ -213,6 +214,16 @@ export function createMockGoogle(projectDir, dataDir) {
           vi: '[AI hỏi thêm] Nghe như lúc đó rất có ý nghĩa với {x}. {X} nhớ nhất điều gì?',
           ja: '[AI フォローアップ] その頃はとても大切な時間だったようですね。一番覚えているのはどんなことですか？' });
       }
+      if (/honest articles/i.test(body.system)) {
+        const kw = (msg.match(/Primary keyword[^"]*"([^"]+)"/) || [])[1] || 'sample';
+        return reply({ title: `[Sample article] ${kw}`, slug: 'sample-' + kw.replace(/[^a-z0-9]+/gi, '-').toLowerCase().slice(0, 30),
+          description: `A sample article about ${kw}. With a real ANTHROPIC_API_KEY, Claude writes the draft here.`, tags: ['sample', 'how-to'],
+          markdown: `With a real API key, the article about **${kw}** appears here.\n\n## Why it matters\n\nA voice keeps what words alone can't.\n\n` +
+            `## Questions you can ask\n\n1. Where did you grow up?\n2. Who made you laugh?\n\n- Start small\n- Listen more than you talk\n\n` +
+            `| Approach | Effort |\n|---|---|\n| Writing a memoir | High |\n| Talking a little each day | Low |\n\n` +
+            `> "I wish I had asked sooner."\n\n## FAQ\n\n### How long does it take?\n\nA few minutes a day.\n\n` +
+            `[Try the free Mini trial](https://historymemo.vercel.app/join.html?s=blog-en) <script>alert(1)</script> [bad](javascript:alert(1))` });
+      }
       if (/translate interview questions/i.test(body.system)) {
         const q = (msg.match(/"""([\s\S]*?)"""/) || [])[1] || '';
         const dup = /favou?rite game|thích chơi trò gì/i.test(q) ? '1' : '';
@@ -236,7 +247,7 @@ export function createMockGoogle(projectDir, dataDir) {
   }
 
   vm.createContext(ctx);
-  const src = ['Questions.gs', 'Code.gs'].map(f => fs.readFileSync(path.join(projectDir, 'apps-script', f), 'utf8')).join('\n');
+  const src = ['Questions.gs', 'Code.gs', 'Blog.gs'].map(f => fs.readFileSync(path.join(projectDir, 'apps-script', f), 'utf8')).join('\n');
   vm.runInContext(src, ctx, { filename: 'apps-script' });
 
   // CONFIG.SHARED_DRIVE_ID set → simulate that Shared Drive as a top-level folder with the same id.

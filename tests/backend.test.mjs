@@ -473,3 +473,46 @@ test('analytics: anonymous visits, exit survey with one reminder email, admin su
   assert.equal(g.ctx.remindExit_(), 0);
   g.ctx.MailApp = mail;
 });
+
+test('blog: Claude writes drafts, nothing is public until published; topics never repeat; safe HTML', async () => {
+  assert.deepEqual(call('blogList', {}).posts, []);
+  assert.ok(call('blogGenerate', { lang: 'ja' }).queued >= 1);          // queued for a one-off trigger
+  g.ctx.blogLater();
+  g.ctx.blogLater();                                                    // empty queue: nothing more
+  let admin = call('blogAdmin');
+  assert.equal(admin.posts.length, 1);
+  const p = admin.posts[0];
+  assert.equal(p.status, 'draft');
+  assert.equal(p.lang, 'ja');
+  assert.match(p.slug, /^ja-/);
+  assert.equal(p.keyword, '自分史 書き方 簡単');
+  const vm = await import('node:vm');
+  assert.equal(admin.topicsLeft.ja, vm.runInContext('BLOG_TOPICS.ja.length', g.ctx) - 1);
+  assert.deepEqual(call('blogList', {}).posts, []);                     // drafts are never public
+  assert.equal(call('blogPost', { slug: p.slug }).error, 'not found');
+
+  g.ctx.blogGenerate_('ja');                                            // next topic, not the same keyword
+  admin = call('blogAdmin');
+  assert.notEqual(admin.posts[0].keyword, p.keyword);
+
+  assert.ok(call('blogSave', { id: p.id, title: 'Edited title', status: 'published' }).ok);
+  const list = call('blogList', { lang: 'ja' }).posts;
+  assert.equal(list.length, 1);
+  assert.equal(list[0].title, 'Edited title');
+  assert.equal(call('blogList', { lang: 'en' }).posts.length, 0);
+  const post = call('blogPost', { slug: p.slug }).post;
+  assert.match(post.md, /## /);
+  assert.ok(call('blogSave', { id: p.id, slug: 'changed-after-publish' }).post.slug === p.slug);   // URL fixed once live
+
+  const { markdown } = await import('../api/_md.js');
+  const { html, faq } = markdown(post.md, 'https://historymemo.vercel.app');
+  assert.doesNotMatch(html, /<script/);                                 // raw HTML is shown as text
+  assert.doesNotMatch(html, /javascript:/);                             // unsafe links become plain text
+  assert.match(html, /<table>/);
+  assert.match(html, /<ol><li>/);
+  assert.equal(faq.length, 1);
+  assert.match(html, /href="https:\/\/historymemo\.vercel\.app\/join\.html\?s=blog-en"/);
+
+  assert.ok(call('blogSave', { id: admin.posts[0].id, delete: true }).deleted);
+  assert.equal(call('blogAdmin').posts.length, 1);
+});

@@ -2,7 +2,9 @@
 // Survey: shown once per visit — when the mouse leaves the window (computer), or on a phone when they come back to the
 // tab after switching away, or after a while on the page. Never after they signed up (window.hmExit.done()).
 const P = new URLSearchParams(location.search);
-const page = (location.pathname.replace(/^\/|\.html$/g, '') || 'home').slice(0, 20);
+const parts = location.pathname.replace(/\.html$/, '').split('/').filter(Boolean);
+const page = (parts[0] || 'home').slice(0, 20);
+const path = parts[0] === 'blog' ? decodeURIComponent(parts[1] || (P.get('lang') ? 'list-' + P.get('lang') : 'list')).slice(0, 90) : '';
 const src = (P.get('s') || '').slice(0, 40);
 const lang = () => (['en', 'ja', 'vi'].includes(document.documentElement.lang) ? document.documentElement.lang : 'en');
 const skip = page === 'book' && !P.has('sample');   // a family's real book is private: never counted
@@ -124,7 +126,7 @@ if (!skip) {
   const style = document.createElement('style');
   style.textContent = CSS;
   document.head.appendChild(style);
-  setTimeout(() => post({ t: 'visit', page, src, lang: lang(), ref: document.referrer ? new URL(document.referrer).hostname : '' }, true), 300);
+  setTimeout(() => post({ t: 'visit', page, path, src, lang: lang(), ref: document.referrer ? new URL(document.referrer).hostname : '' }, true), 300);
 
   const start = Date.now();
   const ready = () => Date.now() - start > 8000;     // not in their first seconds

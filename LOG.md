@@ -116,3 +116,12 @@ No secrets in this file. Keys and passwords live only in Vercel env vars and App
 - Exit survey ("Before you go", en/ja/vi): mouse leaves the window (computer), coming back to the tab or 60 s (phone), or the "Not for you? Tell us why" link. Reasons cost / trust / no need / later / other + words + optional email with consent for ONE reminder in 1 week or 1 month (tab "Exit survey"; `remindExit_` in `hourly`, email includes the LLC address). Not shown after a sign-up.
 - Privacy + data-protection pages describe visit counts and the survey.
 - Needs Code.gs pasted again (New version) for visit / exitSurvey / analytics / reminders.
+
+## 2026-12-12: blog (AI drafts, human review), SEO basics
+- Ported the idea of the CatchDiff blog kit (blog-system-kit.zip: Next.js + Supabase + auto-publish) to this stack, fixing its listed issues.
+- `apps-script/Blog.gs` (NEW FILE in Apps Script): `BLOG_TOPICS` (ja 28 / en 26 / vi 20 keyword+angle), `BLOG_FACTS` (the only place with prices), `blogGenerate_` (Claude, JSON, 8000 tokens, no invented stats/quotes/competitor prices), used keywords remembered (never repeated), posts in Drive `blog.json`. Daily draft at 9:00 from `hourly()` (languages in turn, paused while 6 drafts wait). Admin "Write draft" is queued and runs from a one-off trigger (`blogLater`) so the request never times out.
+- Nothing auto-publishes: `/blog-admin.html` (admin key) lists drafts, edit title/description/slug/markdown, preview, publish/unpublish/delete, with a fact-check checklist.
+- `api/blog.js` renders `/blog`, `/blog/<slug>` and `/sitemap.xml` (rewrites in vercel.json and dev/server.mjs) as server HTML, edge-cached 5 min; BlogPosting JSON-LD, canonical, OG tags, CTA to the trial (`s=blog-<lang>`). `api/_md.js` = escape-first markdown (raw HTML and javascript: links can't run). `public/robots.txt` added.
+- Analytics: blog visits tracked (page "blog", article in the new "Blog article" column); stats page shows most-read articles. Story page links to the blog.
+- Google Analytics NOT added (cookies → consent banner, and the privacy pages promise no tracking cookies). Use Google Search Console instead (needs the user's verification code).
+- To go live: add Blog.gs in Apps Script (+ → Script → "Blog"), paste Code.gs again, New version.

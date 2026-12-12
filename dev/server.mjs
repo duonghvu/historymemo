@@ -57,6 +57,14 @@ function vercelRes(res) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${PORT}`);
   const p = decodeURIComponent(url.pathname);
+  // same rewrites as vercel.json
+  const blog = url.pathname.match(/^\/blog(?:\/([^/]+))?\/?$/);
+  if (blog || url.pathname === '/sitemap.xml') {
+    if (blog && blog[1]) url.searchParams.set('slug', decodeURIComponent(blog[1]));
+    if (!blog) url.searchParams.set('sitemap', '1');
+    req.url = '/api/blog' + url.search;
+    return server.emit('request', req, res);
+  }
   try {
     // ── simulated Apps Script web app ──
     if (mock && p === '/__mock-gas') {

@@ -22,6 +22,13 @@ Order: **free trial first**, payments later. Don't start Lemon Squeezy until peo
 - [ ] Paste the new `apps-script/Code.gs` again → ⌘S → Manage deployments → ✏️ → **New version** (adds visits, exit survey, analytics, reminder emails).
 - [ ] Admin page → **📊 Analytics** (https://historymemo.vercel.app/stats.html). Check it weekly.
 
+### 1c. Blog (you, 5 minutes)
+- [ ] Apps Script: **+ → Script**, name it `Blog`, paste `apps-script/Blog.gs`. Paste `Code.gs` again too. ⌘S → Manage deployments → ✏️ → **New version**.
+- [ ] Admin → ✍️ Blog → "Write draft" (Japanese first). After ~2 minutes refresh, check the facts, add one real tip of your own, Publish.
+- [ ] Publish 2–3 articles a week at most; quality over quantity.
+- [ ] Google Search Console (free): add https://historymemo.vercel.app as a URL-prefix property → "HTML tag" → send me the `content="…"` code. Then submit `sitemap.xml` there.
+- [ ] Later: buy a real domain (e.g. a .com and denki .jp) — better for trust and search than *.vercel.app.
+
 ### 2. Phones
 - [ ] On both test phones, allow the camera again (Settings → Safari/Chrome → Camera → Allow). Record one video story on each.
 

@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /stats.html
+Disallow: /blog-admin.html
+Disallow: /api/
+Disallow: /*?k=
+
+Sitemap: https://historymemo.vercel.app/sitemap.xml

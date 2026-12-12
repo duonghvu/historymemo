@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import { gas, readBody } from './_lib.js';
 
 const hits = new Map();   // best effort, per server instance
-const PAGES = new Set(['story', 'join', 'print', 'book', 'home']);
+const PAGES = new Set(['story', 'join', 'print', 'book', 'home', 'blog']);
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|curl|wget|python|node-fetch/i;
 
 export default async function handler(req, res) {
@@ -40,7 +40,7 @@ export default async function handler(req, res) {
       let ref = '';
       try { ref = b.ref ? new URL('https://' + String(b.ref).replace(/^https?:\/\//, '')).hostname : ''; } catch {}
       if (ref === String(req.headers.host || '')) ref = '';
-      await gas('visit', { ...common, day, visitor, device, ref: ref.slice(0, 60) });
+      await gas('visit', { ...common, day, visitor, device, ref: ref.slice(0, 60), path: page === 'blog' ? s(b.path, 90) : '' });
       return res.status(204).end();
     }
     const out = await gas('exitSurvey', { ...common, reason: s(b.reason, 10), other: s(b.other, 300),

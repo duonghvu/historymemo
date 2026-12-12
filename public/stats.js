@@ -8,7 +8,7 @@ let a = null; try { a = localStorage.getItem('a'); } catch {}
 let days = 30;
 
 const REASON = { cost: '💰 Costs too much', trust: '🔒 Trust / privacy', noneed: '🤷 Don’t need it', later: '⏰ Not now, later', other: '✏️ Something else' };
-const PAGE = { story: 'Story page', join: 'Join form', print: 'How to print', book: 'Sample book', home: 'Home', other: 'Other' };
+const PAGE = { story: 'Story page', join: 'Join form', print: 'How to print', book: 'Sample book', home: 'Home', blog: 'Blog', other: 'Other' };
 const LANG = { en: 'English', ja: '日本語', vi: 'Tiếng Việt' };
 
 /** Horizontal bars for a {label: count} map, biggest first (top 8, rest folded into "Other"). */
@@ -71,7 +71,7 @@ function render(d) {
   app.innerHTML = `
     <div class="top"><h1>📊 Analytics</h1>
       <div class="range">${[7, 30, 90].map(n => `<button data-d="${n}" class="${n === days ? 'on' : ''}">${n} days</button>`).join('')}</div></div>
-    <p class="muted">Since ${esc(d.since)} · public pages only (story, join, print, sample book) · anonymous: no cookies, no IP addresses ·
+    <p class="muted">Since ${esc(d.since)} · public pages only (story, join, print, sample book, blog) · anonymous: no cookies, no IP addresses ·
       <a href="/admin.html">← Admin</a> · <a href="${esc(d.sheetUrl)}" target="_blank" rel="noopener">Open the sheet ↗</a></p>
 
     <div class="tiles">
@@ -95,6 +95,8 @@ function render(d) {
       <div class="panel"><h2>Where they came from (QR / link)</h2>${bars(d.sources)}
         <p class="muted">"flyer" = One flyer QR, "flyer-ja" = DENKI flyer, "(none)" = typed or shared link.</p></div>
       <div class="panel"><h2>Pages</h2>${bars(d.pages, PAGE)}</div>
+      <div class="panel"><h2>Most-read blog articles</h2>${bars(d.blog || {}, {}, 10)}
+        <p class="muted"><a href="/blog-admin.html">✍️ Blog drafts</a></p></div>
       <div class="panel"><h2>Countries</h2>${bars(d.countries)}</div>
       <div class="panel"><h2>Devices</h2>${bars(d.devices)}</div>
       <div class="panel"><h2>Page language</h2>${bars(d.languages, LANG)}</div>
