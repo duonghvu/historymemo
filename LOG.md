@@ -130,3 +130,11 @@ No secrets in this file. Keys and passwords live only in Vercel env vars and App
 - Market check: Japan already has talk-to-book services (語りAI物語, おもいのこえ, TADOROOTS STORY, kotory); none in Vietnamese; Remento is English/Spanish only. Decision: lead with Vietnamese / mixed-language families; DENKI in Japan on differentiation. Details in TODO.md "Decision 2026-12-12".
 - Story page: new "Made for families like yours" section (en/ja/vi): languages, video, family questions, book with the real voice (QR), data stays with the family. Wording kept accurate: chapters can be in the reader's language; transcripts stay as spoken.
 - Blog: daily drafts start with Vietnamese; 5 new Vietnamese topics (Vietnamese in Japan, grandchildren who don't speak Vietnamese, gifts from abroad, video of grandparents).
+
+## 2026-12-12 (end): name, domain and keyword research (no code changes)
+- Domains: historymemo.com for sale ($495, Nameify); free: history-memo.com, historymemo.app, denkistory.com/.jp, denkibook.com/.jp, talistory.com, kotostory.com. Registrar: Cloudflare/Porkbun ~$10–11/yr .com with free WHOIS privacy (GoDaddy renews ~$23); .jp needs a Japanese address (user has one), use WHOIS公開代行.
+- Naming: user wants 2 syllables (like Tesla/Apple), not confusable with the History Channel. Candidates Tali (talistory.com) and Koto (kotostory.com); rejected Kiko (Kiko Stories app) and Tellu (Tellu care tech / Tellus app). tali.com = active Windows software since 1996. No decision yet; trademark check (J-PlatPat/USPTO classes 9, 41, 42) is the user's.
+- Payments later: Stripe Managed Payments (merchant of record, +3.5%) or Lemon Squeezy (~5% + 50¢).
+- AI/UGC rules: label AI content; never fake customers or reviews (FTC 2024 rule, Japan ステマ規制, EU AI Act Art. 50 from Aug 2026).
+- App stores: small market. StoryCorps 100K+ (Play), Storied 50K+, ファミリスト 10K+, Forevermore 780 ratings; "Memoir: Record Your Life Story" (6 ratings) ranks #2 for "memoir". Easy keywords: memoir, voice memoir, record life story, 自分史 声 (ストーリア, 0 ratings), hồi ký (no memoir app). Avoid "life story" (games).
+- AI search answers come from Storyworth/Remento/Storii comparison blogs and Reddit; none covers Vietnamese/Japanese. Plan: comparison pages + Reddit/Facebook answers. Real search volumes need Google Ads Keyword Planner (user).
