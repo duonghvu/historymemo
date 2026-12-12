@@ -485,8 +485,8 @@ test('blog: Claude writes drafts, nothing is public until published; topics neve
   assert.equal(p.status, 'draft');
   assert.equal(p.lang, 'ja');
   assert.match(p.slug, /^ja-/);
-  assert.equal(p.keyword, '自分史 書き方 簡単');
   const vm = await import('node:vm');
+  assert.equal(p.keyword, vm.runInContext('BLOG_TOPICS.ja[0][0]', g.ctx));
   assert.equal(admin.topicsLeft.ja, vm.runInContext('BLOG_TOPICS.ja.length', g.ctx) - 1);
   assert.deepEqual(call('blogList', {}).posts, []);                     // drafts are never public
   assert.equal(call('blogPost', { slug: p.slug }).error, 'not found');

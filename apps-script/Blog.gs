@@ -27,6 +27,10 @@ const BLOG_FACTS = `- One question a day on the phone; the person answers by tal
 
 const BLOG_TOPICS = {
   ja: [
+    ['自分史 テンプレート', 'すぐ使える自分史テンプレート（年代別の質問つき）と、話して埋める方法'],
+    ['自分史 アプリ 無料', '無料で始められる自分史アプリの選び方：書くタイプと話すタイプの違い'],
+    ['自分史 アプリ おすすめ', '目的別の選び方（年表・日記・声で残す）と、親に使ってもらうコツ'],
+    ['自分史 書き方 例文', '書き出しの例文と、話した言葉をそのまま文章にする方法'],
     ['自分史 書き方 簡単', '書くのが苦手な人でも、話すだけで自分史ができる方法'],
     ['親の人生 記録 方法', '元気なうちに親の話を残す、具体的な手順'],
     ['祖父母に聞きたい質問', 'そのまま使える質問リスト（子ども時代・仕事・家族）'],
@@ -57,6 +61,11 @@ const BLOG_TOPICS = {
     ['プライバシー 家族の記録 安全', '家族の録音を安全に保管するポイント'],
   ],
   en: [
+    ['questions to ask grandparents about their life', 'Questions by life stage, plus how to ask the follow-up that opens the real story'],
+    ['questions to ask grandparents before they die', 'Gentle, important questions, asked with care and without pressure'],
+    ['questions to ask grandparents about their childhood', 'Childhood questions that bring back details and laughter'],
+    ['storyworth alternatives', 'How the options differ: writing vs. talking, print vs. digital, languages; a fair guide'],
+    ['how to record your parents life story', 'A simple plan that works over a few weeks, by phone'],
     ['questions to ask your grandparents', 'A ready-to-use list by life stage, plus how to ask follow-ups'],
     ['how to record your parents life story', 'A simple step-by-step plan that works over a few weeks'],
     ['StoryWorth alternative for voice', 'Writing vs. speaking: who each approach suits'],
@@ -85,6 +94,10 @@ const BLOG_TOPICS = {
     ['keep a loved ones voice', 'Why the voice matters as much as the words'],
   ],
   vi: [
+    ['quà tặng cha mẹ ý nghĩa', 'Món quà không cần gói: được lắng nghe và giữ lại câu chuyện đời'],
+    ['quà tết tặng cha mẹ', 'Tết này tặng cha mẹ điều gì khác? Một cuốn sách bằng chính giọng của cha mẹ'],
+    ['quà tặng mừng thọ cha mẹ', 'Mừng thọ ông bà, cha mẹ bằng cuốn sách chuyện đời có giọng nói'],
+    ['quà tặng tri ân cha mẹ', 'Tri ân cha mẹ bằng cách hỏi và lắng nghe'],
     ['câu hỏi phỏng vấn ông bà', 'Danh sách câu hỏi theo từng giai đoạn cuộc đời'],
     ['ghi lại chuyện đời cha mẹ', 'Cách bắt đầu đơn giản, mỗi ngày một câu hỏi'],
     ['quà tặng mẹ ý nghĩa', 'Tặng mẹ thời gian được lắng nghe'],
