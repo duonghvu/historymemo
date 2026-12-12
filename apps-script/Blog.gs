@@ -7,7 +7,7 @@
  */
 
 const BLOG = {
-  LANGS: ['ja', 'en', 'vi'],
+  LANGS: ['vi', 'ja', 'en'],   // Vietnamese first: the clearest open market
   MAX_DRAFTS: 6,           // no new daily draft while this many are waiting for review
   HOUR: 9,                 // script time zone
   BRAND: { ja: 'DENKI（伝記）', en: 'HistoryMemo', vi: 'HistoryMemo' },
@@ -105,6 +105,11 @@ const BLOG_TOPICS = {
     ['trước khi quá muộn', 'Những điều nên hỏi cha mẹ khi còn có thể'],
     ['ngày của mẹ quà gì', 'Một món quà không cần gói'],
     ['phỏng vấn người thân tại nhà', 'Cách hỏi và lắng nghe nhẹ nhàng'],
+    ['người Việt ở Nhật giữ chuyện gia đình', 'Cha mẹ ở quê, con cháu ở Nhật: giữ lại câu chuyện qua hai ngôn ngữ'],
+    ['con cháu không nói được tiếng Việt', 'Khi cháu không hiểu tiếng Việt: câu chuyện của ông bà vẫn đến được với cháu'],
+    ['ghi lại chuyện vượt biên của ông bà', 'Hỏi về những năm khó khăn một cách tôn trọng, khi người kể sẵn lòng'],
+    ['quà cho cha mẹ ở Việt Nam từ nước ngoài', 'Món quà con ở xa có thể tặng: được lắng nghe mỗi ngày'],
+    ['video ông bà kể chuyện ngày xưa', 'Quay bằng điện thoại, giữ lại gương mặt và giọng nói'],
   ],
 };
 

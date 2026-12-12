@@ -125,3 +125,8 @@ No secrets in this file. Keys and passwords live only in Vercel env vars and App
 - Analytics: blog visits tracked (page "blog", article in the new "Blog article" column); stats page shows most-read articles. Story page links to the blog.
 - Google Analytics NOT added (cookies → consent banner, and the privacy pages promise no tracking cookies). Use Google Search Console instead (needs the user's verification code).
 - To go live: add Blog.gs in Apps Script (+ → Script → "Blog"), paste Code.gs again, New version.
+
+## 2026-12-12 (later): direction + "why us"
+- Market check: Japan already has talk-to-book services (語りAI物語, おもいのこえ, TADOROOTS STORY, kotory); none in Vietnamese; Remento is English/Spanish only. Decision: lead with Vietnamese / mixed-language families; DENKI in Japan on differentiation. Details in TODO.md "Decision 2026-12-12".
+- Story page: new "Made for families like yours" section (en/ja/vi): languages, video, family questions, book with the real voice (QR), data stays with the family. Wording kept accurate: chapters can be in the reader's language; transcripts stay as spoken.
+- Blog: daily drafts start with Vietnamese; 5 new Vietnamese topics (Vietnamese in Japan, grandchildren who don't speak Vietnamese, gifts from abroad, video of grandparents).

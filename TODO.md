@@ -53,6 +53,13 @@ Order: **free trial first**, payments later. Don't start Lemon Squeezy until peo
 - [ ] Lawyer review of the legal pages (terms, privacy, 特定商取引法).
 - [ ] Old Japanese flyer: keep Premium ¥39,800 only if you will really set up phones and have a person proofread.
 
+## Decision 2026-12-12: direction
+- **Lead market:** Vietnamese families (abroad and in Japan) and families that mix languages: no Vietnamese-language competitor found.
+- **Japan (DENKI):** competitors exist (語りAI物語 ¥2,980 book, おもいのこえ, TADOROOTS STORY, kotory). Compete on: several languages in one family, video, family questions, a book with the real voice (QR), data in the family's own Drive. Not on price alone.
+- **Price test (Japan):** watch the exit survey. If "cost" is the top reason after ~20 answers, test ¥4,980 on the Japanese pages and flyer.
+- **Domains (you buy):** history-memo.com (Porkbun/Cloudflare, ~$11/yr, privacy free) + denkistory.jp (your Japanese address, ~¥3,500/yr, turn on WHOIS公開代行). Optional denkistory.com. Then tell me: I switch the site, QR codes and flyers.
+- **Trademark (you, 15 min):** J-PlatPat + USPTO search for DENKI STORY / デンキストーリー / HISTORYMEMO in classes 9, 41, 42.
+
 ## Phase 2: Lemon Squeezy (after the trial shows demand)
 
 Lemon Squeezy is the seller of record: it charges the customer and handles sales tax, VAT and Japanese consumption tax (JCT).
