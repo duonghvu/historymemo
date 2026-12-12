@@ -30,5 +30,6 @@
       "source": "/sitemap.xml",
       "destination": "/api/blog?sitemap=1"
     }
-  ]
+  ],
+  "trailingSlash": false
 }
