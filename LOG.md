@@ -138,3 +138,8 @@ No secrets in this file. Keys and passwords live only in Vercel env vars and App
 - AI/UGC rules: label AI content; never fake customers or reviews (FTC 2024 rule, Japan ステマ規制, EU AI Act Art. 50 from Aug 2026).
 - App stores: small market. StoryCorps 100K+ (Play), Storied 50K+, ファミリスト 10K+, Forevermore 780 ratings; "Memoir: Record Your Life Story" (6 ratings) ranks #2 for "memoir". Easy keywords: memoir, voice memoir, record life story, 自分史 声 (ストーリア, 0 ratings), hồi ký (no memoir app). Avoid "life story" (games).
 - AI search answers come from Storyworth/Remento/Storii comparison blogs and Reddit; none covers Vietnamese/Japanese. Plan: comparison pages + Reddit/Facebook answers. Real search volumes need Google Ads Keyword Planner (user).
+
+## 2026-12-13: accessibility check for older users (no code changes)
+- Question: is the app easy for older people with poor hearing and little patience? Reviewed `app.js`: question shown as 32px text and read aloud (rate 0.85, "Hear again" pulses if sound is blocked); no login; one big button per screen; a story = 3 taps (Record → Stop → Send) plus a 3-2-1 countdown.
+- Weak points: the review screen after Stop (extra step, risk of a wrong tap); push reminders are easy to miss; read-aloud volume depends on media volume; 3-minute timer can feel like pressure.
+- Proposed "easy mode" per storyteller (admin setting): Stop sends at once with a 5-second "record again"; bigger text + "turn sound up" hint; "even 30 seconds is enough"; tip for families to do the first story together. Waiting for the user's go-ahead.
