@@ -66,7 +66,8 @@
   th { background: #f3e7d3; }
   footer { position: absolute; left: 13mm; right: 13mm; bottom: 8mm; font-size: 10.5px; color: #7a6a5d; display: flex; justify-content: space-between; }
   [data-l] { display: none; }
-  body.en [data-l="en"], body.vi [data-l="vi"] { display: block; }
+  body.en [data-l="en"], body.vi [data-l="vi"], body.ja [data-l="ja"] { display: block; }
+  body.ja { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", -apple-system, sans-serif; }
 </style>
 </head>
 <body>
@@ -275,6 +276,108 @@
   <h2>Giữ an toàn</h2>
   <div class="box">Đường link riêng giống chìa khóa nhà: ai có link đều ghi âm được và xem được câu hỏi. Đừng gửi vào nhóm chat. Nếu lỡ gửi nhầm, hãy email cho chúng tôi để đổi chìa khóa.</div>
   <footer><span>HistoryMemo · historymemo.vercel.app</span><span>Liên hệ: dvu@linadaichiagency.com</span></footer>
+</section>
+</div>
+<!-- ═══════════════════ 日本語 ═══════════════════ -->
+<div data-l="ja">
+<section class="page">
+  <header><img src="../../public/apple-touch-icon.png" alt="">
+    <div><h1>HistoryMemo を iPhone のホーム画面に置く</h1>
+    <p class="sub">最初に一度だけ、約5分。ご本人と一緒に行ってください。ご家族から届いた QR コードか専用リンクが必要です。</p></div></header>
+  <div class="grid">
+    <div class="step"><div class="num">1</div>
+      <div class="phone dark"><div class="scr" style="justify-content:center;align-items:center">
+        <div style="width:70px;height:70px;background:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/14px 14px;border:6px solid #fff"></div>
+        <div class="hl" style="position:absolute;top:34px;background:#f7c948;color:#000;border-radius:12px;padding:5px 9px;font-weight:700;font-size:8px">Safari · historymemo.vercel.app</div>
+        <div style="position:absolute;bottom:14px;width:32px;height:32px;border-radius:50%;border:3px solid #fff"></div>
+      </div></div>
+      <p><b>カメラ</b>アプリを開いて QR コードに向け、<b>黄色いリンク</b>をタップします。</p></div>
+
+    <div class="step"><div class="num">2</div>
+      <div class="phone"><div class="scr">
+        <div class="meta">子どもの頃 · 質問 1 / 56</div>
+        <div class="q">どこで生まれましたか？最初の家について何を覚えていますか？</div>
+        <div class="soft">🔊 もう一度聞く</div>
+        <div class="btn">🎥 動画で話す</div>
+        <div class="bar"><span class="ico">‹</span><span class="url hl">historymemo.vercel.app/?k=…</span><span class="ico">⬆︎</span></div>
+      </div></div>
+      <p><b>Safari</b> で最初の質問が開きます。アドレスに <b>?k=</b>（専用の鍵）があることを確認します。</p></div>
+
+    <div class="step"><div class="num">3</div>
+      <div class="phone"><div class="scr">
+        <div class="meta">子どもの頃 · 質問 1 / 56</div>
+        <div class="q">どこで生まれましたか？…</div>
+        <div class="btn">🎥 動画で話す</div>
+        <div class="bar"><span class="ico">‹</span><span class="url">historymemo.vercel.app/?k=…</span><span class="ico hl">⬆︎</span><span class="ico">•••</span></div>
+        <span class="tap" style="right:22px;bottom:30px">👆</span>
+      </div></div>
+      <p><b>共有 ⬆︎</b> をタップ。新しい iPhone では先に <b>•••</b>、次に<b>共有</b>。</p></div>
+
+    <div class="step"><div class="num">4</div>
+      <div class="phone"><div class="scr" style="background:#888">
+        <div class="sheet">
+          <div style="font-size:8px;color:#666;text-align:center;margin-bottom:5px">historymemo.vercel.app</div>
+          <div class="grp"><div class="row">コピー <span>⧉</span></div><div class="row">リーディングリストに追加 <span>👓</span></div><div class="row">ブックマークを追加 <span>📖</span></div>
+          <div class="row hl"><b>ホーム画面に追加</b> <span>⊞</span></div><div class="row">ページを検索 <span>🔍</span></div></div>
+        </div></div></div>
+      <p>下にスクロールして<b>ホーム画面に追加</b>をタップ。見つからないときは一番下の<b>さらに表示</b>を。</p></div>
+
+    <div class="step"><div class="num">5</div>
+      <div class="phone"><div class="scr" style="background:#f2f2f7">
+        <div style="display:flex;justify-content:space-between;font-size:8.5px"><span style="color:#0a63d8">キャンセル</span><b>ホーム画面に追加</b><span class="hl" style="color:#0a63d8;font-weight:700;padding:0 3px">追加</span></div>
+        <div class="row" style="border-radius:8px;gap:6px;justify-content:flex-start;align-items:center;margin-top:6px"><img src="../../public/apple-touch-icon.png" style="width:26px;border-radius:6px"><span><b>HistoryMemo</b><br><span style="color:#888">historymemo.vercel.app/?k=…</span></span></div>
+        <div class="row" style="border-radius:8px;align-items:center">Webアプリとして開く <span class="toggle"></span></div>
+      </div></div>
+      <p>「Webアプリとして開く」は<b>オン</b>のまま（表示される場合）。<b>追加</b>をタップ。</p></div>
+
+    <div class="step"><div class="num">6</div>
+      <div class="phone" style="background:linear-gradient(160deg,#4a6fa5,#c98a6b)"><div class="scr">
+        <div class="appgrid">
+          <div class="app"><i style="background:#34c759"></i>電話</div><div class="app"><i style="background:#fff"></i>写真</div><div class="app"><i style="background:#0a84ff"></i>メール</div><div class="app"><i style="background:#555"></i>カメラ</div>
+          <div class="app"><i style="background:#06c755"></i>LINE</div><div class="app"><i style="background:#ff9500"></i>時計</div><div class="app"><i style="background:#5ac8fa"></i>天気</div>
+          <div class="app"><img class="hl" src="../../public/apple-touch-icon.png">HistoryMemo</div>
+        </div></div></div>
+      <p>これからは<b>このアイコンからだけ開きます</b>。最初にカメラ・マイク・通知を<b>許可</b>します。</p></div>
+  </div>
+  <div class=.box ok" style="margin-top:5mm">✅ <b>確認：</b>アプリを完全に閉じて（上にスワイプ）、もう一度アイコンをタップ。ログイン画面なしで、すぐ質問が出れば完了です。「ようこそ／ログイン」が出たら2ページ目へ。</div>
+  <footer><span>HistoryMemo · Lina &amp; Daichi LLC</span><span>図はイメージです。実際の画面と少し違うことがあります。</span></footer>
+</section>
+
+<section class="page">
+  <header><img src="../../public/apple-touch-icon.png" alt="">
+    <div><h1>iPhone がアカウントを「忘れる」理由と直し方</h1>
+    <p class="sub">設定をするご家族の方へ</p></div></header>
+
+  <h2>iPhone はどこに保存しているか</h2>
+  <div class="box">
+    <p>HistoryMemo にはパスワードがありません。<b>専用リンク</b>（QR コードの中身）に鍵が入っています：<b>historymemo.vercel.app/?k=…</b>。このリンクを開いた人が語り手として記録されます。</p>
+    <p>iPhone はこの鍵を3つの別々の場所に保存し、互いに共有しません：</p>
+  </div>
+  <table style="margin-top:3mm">
+    <tr><th style="width:28%">場所</th><th>覚えていること</th><th style="width:30%">注意点</th></tr>
+    <tr><td><b>Safari</b> のタブ</td><td>Safari のWebサイト用ストレージにある鍵。</td><td>7日間使わないと Safari が<b>消すことがあります</b>。プライベートモードではすぐ消えます。</td></tr>
+    <tr><td><b>ブックマーク</b></td><td>保存したときに表示されていたアドレスだけ。</td><td>アドレスに <b>?k=</b> がないと、ログイン画面が開きます。</td></tr>
+    <tr><td><b>ホーム画面のアイコン</b></td><td>Safari とは<b>別</b>のストレージと、追加したときのアドレス。</td><td><b>?k=</b> のないアドレスから追加すると空のまま →「ようこそ／ログイン」が開きます。</td></tr>
+  </table>
+
+  <h2>以前の不具合（2026年12月26日に修正済み）</h2>
+  <div class="box warn">
+    <p>これまでアプリは開いた後にアドレスから <b>?k=…</b> を消していました。そのため、その後に作ったブックマークやアイコンには鍵がなく、ログイン画面が開いていました。現在は鍵をアドレスに残します。</p>
+    <p><b>2026年12月26日より前に作ったアイコンやブックマークは、削除して作り直してください</b>（1ページ目の手順）。</p>
+  </div>
+
+  <h2>それでも「ようこそ／ログイン」が出るとき</h2>
+  <ul>
+    <li><b>古いアイコンを削除：</b>アイコンを長押し →<b>Appを削除</b>→<b>ホーム画面から取り除く</b>。（お話は消えません。スマホではなくオンラインに保存されています。）</li>
+    <li><b>QR コードをもう一度読み取る</b>（またはご家族のメッセージの専用リンクを開く）→ 手順1〜6をやり直します。</li>
+    <li><b>LINE・Facebook・Gmail</b> などのアプリ内で開いた？ それらからはアイコンを作れません。<b>•••</b> →<b>Safariで開く</b>を選んでから続けます。</li>
+    <li>Safari が<b>プライベート</b>モード（アドレスバーが黒い）？ 先に通常のタブに切り替えます。</li>
+    <li>リンクをなくした？ ご家族が管理ページの語り手のカードで QR コードとリンクを確認できます。</li>
+  </ul>
+
+  <h2>安全のために</h2>
+  <div class="box">専用リンクは家の鍵と同じです。持っている人は誰でも録音でき、質問も見られます。グループチャットには載せないでください。誤って共有したときはメールでご連絡ください。鍵を変更します。</div>
+  <footer><span>HistoryMemo · historymemo.vercel.app</span><span>お問い合わせ： dvu@linadaichiagency.com</span></footer>
 </section>
 </div>
 </body>

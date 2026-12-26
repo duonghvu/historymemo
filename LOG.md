@@ -148,3 +148,4 @@ No secrets in this file. Keys and passwords live only in Vercel env vars and App
 - Cause: `home()` in `app.js` replaced the address with `/`, removing `?k=`. Safari bookmarks and "Add to Home Screen" save the address on screen, and an iPhone home-screen app has its own storage (not Safari's), so it opened the sign-in screen. Safari can also clear site storage after 7 days without use.
 - Fix: `home()` now keeps `/?k=<key>` in the address. Icons/bookmarks made before the fix must be deleted and added again.
 - Illustrated setup guide (drawings of iPhone screens), English + Vietnamese: source `marketing/guides/iphone-setup.html` (#en / #vi), PDFs `public/guides/iphone-setup-en.pdf` and `-vi.pdf` (live at /guides/…). Regenerate with headless Chrome `--print-to-pdf` (`--allow-file-access-from-files`).
+- Later 2026-12-26: Japanese guide added (`#ja`, `public/guides/iphone-setup-ja.pdf`); each storyteller card on the admin page links the EN / VI / JA guide PDFs.

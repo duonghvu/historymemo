@@ -141,6 +141,10 @@ function card(st) {
             <button class="secondary sm" data-test="${st.id}">Send test notification</button>
             <a class="sm" href="${esc(st.folderUrl)}" target="_blank" rel="noopener">Open Drive folder ↗</a>
           </div>
+          <span class="muted">📱 iPhone setup guide (PDF, print or send with the QR):
+            <a href="/guides/iphone-setup-en.pdf" target="_blank" rel="noopener">English</a> ·
+            <a href="/guides/iphone-setup-vi.pdf" target="_blank" rel="noopener">Tiếng Việt</a> ·
+            <a href="/guides/iphone-setup-ja.pdf" target="_blank" rel="noopener">日本語</a></span>
           <span class="muted">${st.email ? `Google: ${esc(st.email)} · ` : ''}🕗 ${esc(st.tz)} ${st.tzSource === 'phone' ? '(from their phone)' : '(set here; their phone updates it when they open the app)'} · started ${esc(st.start)}</span>
           <div class="progress"><div style="width:${Math.min(100, st.progress / 56 * 100)}%"></div></div>
           <span class="muted"><b>${st.stories}</b> stories ·
