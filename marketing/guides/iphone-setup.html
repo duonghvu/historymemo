@@ -1,0 +1,281 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>HistoryMemo – iPhone setup</title>
+<!-- Print: headless Chrome --print-to-pdf of iphone-setup.html#en or #vi. Pictures are drawings of iPhone screens, not photos. -->
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #2a211b; background: #fff; }
+  .page { width: 210mm; height: 297mm; padding: 13mm 13mm 10mm; position: relative; overflow: hidden; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  header { display: flex; align-items: center; gap: 12px; border-bottom: 3px solid #b3261e; padding-bottom: 8px; }
+  header img { width: 46px; height: 46px; border-radius: 11px; }
+  h1 { font-size: 25px; margin: 0; line-height: 1.15; }
+  .sub { margin: 2px 0 0; color: #7a6a5d; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm 6mm; margin-top: 6mm; }
+  .step { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .num { width: 30px; height: 30px; border-radius: 50%; background: #b3261e; color: #fff; font-weight: 700; font-size: 17px;
+         display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
+  .step p { font-size: 13.5px; line-height: 1.35; margin: 6px 0 0; }
+  .step b { color: #b3261e; }
+
+  /* phone drawing */
+  .phone { width: 44mm; height: 84mm; border: 5px solid #1c1c1e; border-radius: 24px; background: #fbf6ee; position: relative; overflow: hidden;
+           box-shadow: 0 3px 8px rgba(0,0,0,.15); font-size: 9px; }
+  .phone::before { content: ""; position: absolute; top: 5px; left: 50%; transform: translateX(-50%); width: 46px; height: 13px; background: #1c1c1e; border-radius: 9px; z-index: 5; }
+  .scr { position: absolute; inset: 0; padding: 24px 8px 8px; display: flex; flex-direction: column; gap: 6px; }
+  .dark { background: #111; color: #fff; }
+  .hl { outline: 3px solid #e8a400; outline-offset: 1px; border-radius: 7px; box-shadow: 0 0 0 7px rgba(232,164,0,.25); }
+  .tap { position: absolute; font-size: 20px; z-index: 6; }
+  .q { font-family: Georgia, serif; font-weight: 600; font-size: 12px; line-height: 1.25; }
+  .meta { color: #c9962b; font-weight: 700; font-size: 7px; letter-spacing: .04em; text-transform: uppercase; }
+  .btn { background: #b3261e; color: #fff; border-radius: 9px; padding: 10px 4px; text-align: center; font-weight: 700; font-size: 10px; }
+  .soft { background: #f3e7d3; border-radius: 8px; padding: 6px; text-align: center; font-size: 8.5px; }
+  .bar { position: absolute; left: 6px; right: 6px; bottom: 6px; background: rgba(255,255,255,.96); border-radius: 14px; padding: 5px 6px;
+         box-shadow: 0 1px 4px rgba(0,0,0,.2); display: flex; align-items: center; gap: 5px; font-size: 8px; color: #333; }
+  .bar .url { flex: 1; background: #ececf0; border-radius: 9px; padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ico { width: 17px; height: 17px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #0a63d8; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #f2f2f7; border-radius: 14px 14px 0 0; padding: 8px 7px 10px; box-shadow: 0 -2px 8px rgba(0,0,0,.2); }
+  .row { background: #fff; padding: 6px 7px; display: flex; justify-content: space-between; font-size: 8.5px; border-bottom: 1px solid #e5e5ea; }
+  .row:first-child { border-radius: 8px 8px 0 0; } .row:last-child { border-radius: 0 0 8px 8px; border: 0; }
+  .grp { margin-top: 5px; }
+  .appgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 4px; margin-top: 6px; }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 6px; color: #fff; }
+  .app i { width: 26px; height: 26px; border-radius: 7px; display: block; }
+  .app img { width: 26px; height: 26px; border-radius: 7px; }
+  .alert { background: rgba(245,245,247,.97); color: #000; border-radius: 12px; text-align: center; margin: auto 4px; overflow: hidden; }
+  .alert .t { padding: 9px 7px 7px; font-size: 8.5px; font-weight: 700; line-height: 1.3; }
+  .alert .b { display: flex; border-top: 1px solid #ccc; font-size: 9px; color: #0a63d8; }
+  .alert .b span { flex: 1; padding: 6px 0; }
+  .alert .b span + span { border-left: 1px solid #ccc; font-weight: 700; }
+  .toggle { width: 22px; height: 13px; border-radius: 7px; background: #34c759; position: relative; }
+  .toggle::after { content: ""; position: absolute; right: 1px; top: 1px; width: 11px; height: 11px; border-radius: 50%; background: #fff; }
+
+  /* page 2 */
+  h2 { font-size: 18px; margin: 7mm 0 2mm; color: #b3261e; }
+  .box { border: 2px solid #eadfcd; background: #fffdf9; border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 1.45; }
+  .box p { margin: 0 0 6px; } .box p:last-child { margin: 0; }
+  ul { margin: 4px 0 0; padding-left: 20px; } li { margin: 4px 0; font-size: 14px; line-height: 1.4; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .warn { background: #fdecea; border-color: #f1c2bd; }
+  .ok { background: #eef8ee; border-color: #c4e3c4; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td, th { border: 1px solid #eadfcd; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f3e7d3; }
+  footer { position: absolute; left: 13mm; right: 13mm; bottom: 8mm; font-size: 10.5px; color: #7a6a5d; display: flex; justify-content: space-between; }
+  [data-l] { display: none; }
+  body.en [data-l="en"], body.vi [data-l="vi"] { display: block; }
+</style>
+</head>
+<body>
+<script>document.body.className = (location.hash.slice(1) || 'en');</script>
+
+<!-- ═══════════════════ ENGLISH ═══════════════════ -->
+<div data-l="en">
+<section class="page">
+  <header><img src="../../public/apple-touch-icon.png" alt="">
+    <div><h1>Put HistoryMemo on the iPhone home screen</h1>
+    <p class="sub">5 minutes, once. Do it together with the storyteller. You need the QR code or private link from the family.</p></div></header>
+  <div class="grid">
+    <div class="step"><div class="num">1</div>
+      <div class="phone dark"><div class="scr" style="justify-content:center;align-items:center">
+        <div style="width:70px;height:70px;background:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/14px 14px;border:6px solid #fff"></div>
+        <div class="hl" style="position:absolute;top:34px;background:#f7c948;color:#000;border-radius:12px;padding:5px 9px;font-weight:700;font-size:8px">Safari · historymemo.vercel.app</div>
+        <div style="position:absolute;bottom:14px;width:32px;height:32px;border-radius:50%;border:3px solid #fff"></div>
+      </div></div>
+      <p>Open the <b>Camera</b> app and point it at the QR code. Tap the <b>yellow link</b>.</p></div>
+
+    <div class="step"><div class="num">2</div>
+      <div class="phone"><div class="scr">
+        <div class="meta">Childhood · Question 1 of 56</div>
+        <div class="q">Where were you born? What do you remember about your first home?</div>
+        <div class="soft">🔊 Hear again</div>
+        <div class="btn">🎥 Record video</div>
+        <div class="bar"><span class="ico">‹</span><span class="url hl">historymemo.vercel.app/?k=…</span><span class="ico">⬆︎</span></div>
+      </div></div>
+      <p>It opens in <b>Safari</b> with the first question. Check the address shows <b>?k=</b> (that is the private key).</p></div>
+
+    <div class="step"><div class="num">3</div>
+      <div class="phone"><div class="scr">
+        <div class="meta">Childhood · Question 1 of 56</div>
+        <div class="q">Where were you born?…</div>
+        <div class="btn">🎥 Record video</div>
+        <div class="bar"><span class="ico">‹</span><span class="url">historymemo.vercel.app/?k=…</span><span class="ico hl">⬆︎</span><span class="ico">•••</span></div>
+        <span class="tap" style="right:22px;bottom:30px">👆</span>
+      </div></div>
+      <p>Tap <b>Share ⬆︎</b>. On newer iPhones, tap <b>•••</b> first, then <b>Share</b>.</p></div>
+
+    <div class="step"><div class="num">4</div>
+      <div class="phone"><div class="scr" style="background:#888">
+        <div class="sheet">
+          <div style="font-size:8px;color:#666;text-align:center;margin-bottom:5px">historymemo.vercel.app</div>
+          <div class="grp"><div class="row">Copy <span>⧉</span></div><div class="row">Add to Reading List <span>👓</span></div><div class="row">Add Bookmark <span>📖</span></div>
+          <div class="row hl"><b>Add to Home Screen</b> <span>⊞</span></div><div class="row">Find on Page <span>🔍</span></div></div>
+        </div></div></div>
+      <p>Scroll down and tap <b>Add to Home Screen</b>. Not there? Tap <b>View More</b> at the bottom.</p></div>
+
+    <div class="step"><div class="num">5</div>
+      <div class="phone"><div class="scr" style="background:#f2f2f7">
+        <div style="display:flex;justify-content:space-between;font-size:8.5px"><span style="color:#0a63d8">Cancel</span><b>Add to Home Screen</b><span class="hl" style="color:#0a63d8;font-weight:700;padding:0 3px">Add</span></div>
+        <div class="row" style="border-radius:8px;gap:6px;justify-content:flex-start;align-items:center;margin-top:6px"><img src="../../public/apple-touch-icon.png" style="width:26px;border-radius:6px"><span><b>HistoryMemo</b><br><span style="color:#888">historymemo.vercel.app/?k=…</span></span></div>
+        <div class="row" style="border-radius:8px;align-items:center">Open as Web App <span class="toggle"></span></div>
+      </div></div>
+      <p>Keep <b>Open as Web App</b> on (if shown). Tap <b>Add</b>.</p></div>
+
+    <div class="step"><div class="num">6</div>
+      <div class="phone" style="background:linear-gradient(160deg,#4a6fa5,#c98a6b)"><div class="scr">
+        <div class="appgrid">
+          <div class="app"><i style="background:#34c759"></i>Phone</div><div class="app"><i style="background:#fff"></i>Photos</div><div class="app"><i style="background:#0a84ff"></i>Zalo</div><div class="app"><i style="background:#555"></i>Camera</div>
+          <div class="app"><i style="background:#06c755"></i>LINE</div><div class="app"><i style="background:#ff9500"></i>Clock</div><div class="app"><i style="background:#5ac8fa"></i>Weather</div>
+          <div class="app"><img class="hl" src="../../public/apple-touch-icon.png">HistoryMemo</div>
+        </div></div></div>
+      <p>From now on, open HistoryMemo <b>only from this icon</b>. Allow the <b>camera, microphone</b> and <b>notifications</b> once.</p></div>
+  </div>
+  <div class=.box ok" style="margin-top:5mm">✅ <b>Check:</b> close the app completely (swipe it away), tap the icon again. The question should appear straight away, with no sign-in screen. If you see “Welcome / Sign in”, go to page 2.</div>
+  <footer><span>HistoryMemo · Lina &amp; Daichi LLC</span><span>Pictures are drawings; your iPhone may look slightly different.</span></footer>
+</section>
+
+<section class="page">
+  <header><img src="../../public/apple-touch-icon.png" alt="">
+    <div><h1>Why the iPhone “forgets” the account, and how to fix it</h1>
+    <p class="sub">For the family member who sets it up.</p></div></header>
+
+  <h2>How the iPhone stores it</h2>
+  <div class="box">
+    <p>HistoryMemo has no password. The <b>private link</b> (in the QR code) contains a key: <b>historymemo.vercel.app/?k=…</b>. Whoever opens that link is the storyteller.</p>
+    <p>The iPhone keeps that key in three separate places, and they do not share it:</p>
+  </div>
+  <table style="margin-top:3mm">
+    <tr><th style="width:28%">Where</th><th>What it remembers</th><th style="width:30%">Risk</th></tr>
+    <tr><td><b>Safari</b> tab</td><td>The key in Safari’s website storage.</td><td>Safari may <b>clear it after 7 days</b> without use; private browsing forgets it at once.</td></tr>
+    <tr><td><b>Bookmark</b></td><td>Only the address that was on screen when the bookmark was made.</td><td>If the address had no <b>?k=</b>, the bookmark opens the sign-in screen.</td></tr>
+    <tr><td><b>Home-screen icon</b></td><td>Its <b>own</b> storage, separate from Safari, plus the address saved when it was added.</td><td>Added from an address without <b>?k=</b> → empty, opens “Welcome / Sign in”.</td></tr>
+  </table>
+
+  <h2>What went wrong before (fixed on 26 Dec 2026)</h2>
+  <div class="box warn">
+    <p>Until now the app removed <b>?k=…</b> from the address after opening. A bookmark or home-screen icon made after that saved a plain address with no key, so it opened the sign-in screen. The app now keeps the key in the address.</p>
+    <p><b>Icons or bookmarks made before 26 Dec 2026 must be deleted and made again</b> (steps on page 1).</p>
+  </div>
+
+  <h2>If it still shows “Welcome / Sign in”</h2>
+  <ul>
+    <li><b>Delete the old icon:</b> press and hold it → <b>Remove App</b> → <b>Delete from Home Screen</b>. (The stories are safe: they are stored online, not on the phone.)</li>
+    <li><b>Scan the QR code again</b> (or open the private link from the family’s message) and repeat steps 1–6.</li>
+    <li>The link opened in <b>Zalo, LINE, Facebook or Gmail</b>? Those apps cannot add icons. Tap <b>•••</b> → <b>Open in Safari</b>, then continue.</li>
+    <li>Safari is in <b>Private</b> mode (dark address bar)? Switch to a normal tab first.</li>
+    <li>Lost the link? The family can find the QR code and link again on the admin page, on the storyteller’s card.</li>
+  </ul>
+
+  <h2>Keep it safe</h2>
+  <div class="box">The private link works like a house key: anyone with it can record and see the questions. Do not post it in group chats. If it was shared by mistake, email us and we will change the key.</div>
+  <footer><span>HistoryMemo · historymemo.vercel.app</span><span>Questions: dvu@linadaichiagency.com</span></footer>
+</section>
+</div>
+
+<!-- ═══════════════════ TIẾNG VIỆT ═══════════════════ -->
+<div data-l="vi">
+<section class="page">
+  <header><img src="../../public/apple-touch-icon.png" alt="">
+    <div><h1>Đưa HistoryMemo ra màn hình chính iPhone</h1>
+    <p class="sub">Làm một lần, khoảng 5 phút. Nên làm cùng ông bà / cha mẹ. Cần mã QR hoặc đường link riêng mà gia đình gửi.</p></div></header>
+  <div class="grid">
+    <div class="step"><div class="num">1</div>
+      <div class="phone dark"><div class="scr" style="justify-content:center;align-items:center">
+        <div style="width:70px;height:70px;background:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/14px 14px;border:6px solid #fff"></div>
+        <div class="hl" style="position:absolute;top:34px;background:#f7c948;color:#000;border-radius:12px;padding:5px 9px;font-weight:700;font-size:8px">Safari · historymemo.vercel.app</div>
+        <div style="position:absolute;bottom:14px;width:32px;height:32px;border-radius:50%;border:3px solid #fff"></div>
+      </div></div>
+      <p>Mở ứng dụng <b>Camera</b>, hướng vào mã QR. Bấm vào <b>đường link màu vàng</b>.</p></div>
+
+    <div class="step"><div class="num">2</div>
+      <div class="phone"><div class="scr">
+        <div class="meta">Tuổi thơ · Câu 1 / 56</div>
+        <div class="q">Má sinh ra ở đâu? Căn nhà đầu tiên má nhớ trông như thế nào?</div>
+        <div class="soft">🔊 Nghe lại</div>
+        <div class="btn">🎥 Quay video</div>
+        <div class="bar"><span class="ico">‹</span><span class="url hl">historymemo.vercel.app/?k=…</span><span class="ico">⬆︎</span></div>
+      </div></div>
+      <p>Trang mở trong <b>Safari</b> với câu hỏi đầu tiên. Kiểm tra địa chỉ có <b>?k=</b> (đó là chìa khóa riêng).</p></div>
+
+    <div class="step"><div class="num">3</div>
+      <div class="phone"><div class="scr">
+        <div class="meta">Tuổi thơ · Câu 1 / 56</div>
+        <div class="q">Má sinh ra ở đâu?…</div>
+        <div class="btn">🎥 Quay video</div>
+        <div class="bar"><span class="ico">‹</span><span class="url">historymemo.vercel.app/?k=…</span><span class="ico hl">⬆︎</span><span class="ico">•••</span></div>
+        <span class="tap" style="right:22px;bottom:30px">👆</span>
+      </div></div>
+      <p>Bấm <b>Chia sẻ ⬆︎</b>. Trên iPhone đời mới: bấm <b>•••</b> trước, rồi <b>Chia sẻ</b>.</p></div>
+
+    <div class="step"><div class="num">4</div>
+      <div class="phone"><div class="scr" style="background:#888">
+        <div class="sheet">
+          <div style="font-size:8px;color:#666;text-align:center;margin-bottom:5px">historymemo.vercel.app</div>
+          <div class="grp"><div class="row">Sao chép <span>⧉</span></div><div class="row">Thêm vào Danh sách đọc <span>👓</span></div><div class="row">Thêm dấu trang <span>📖</span></div>
+          <div class="row hl"><b>Thêm vào MH chính</b> <span>⊞</span></div><div class="row">Tìm trên trang <span>🔍</span></div></div>
+        </div></div></div>
+      <p>Kéo xuống, bấm <b>Thêm vào MH chính</b> (Màn hình chính). Không thấy? Bấm <b>Xem thêm</b> ở cuối danh sách.</p></div>
+
+    <div class="step"><div class="num">5</div>
+      <div class="phone"><div class="scr" style="background:#f2f2f7">
+        <div style="display:flex;justify-content:space-between;font-size:8.5px"><span style="color:#0a63d8">Hủy</span><b>Thêm vào MH chính</b><span class="hl" style="color:#0a63d8;font-weight:700;padding:0 3px">Thêm</span></div>
+        <div class="row" style="border-radius:8px;gap:6px;justify-content:flex-start;align-items:center;margin-top:6px"><img src="../../public/apple-touch-icon.png" style="width:26px;border-radius:6px"><span><b>HistoryMemo</b><br><span style="color:#888">historymemo.vercel.app/?k=…</span></span></div>
+        <div class="row" style="border-radius:8px;align-items:center">Mở dưới dạng ứng dụng web <span class="toggle"></span></div>
+      </div></div>
+      <p>Để <b>bật</b> mục “Mở dưới dạng ứng dụng web” (nếu có). Bấm <b>Thêm</b>.</p></div>
+
+    <div class="step"><div class="num">6</div>
+      <div class="phone" style="background:linear-gradient(160deg,#4a6fa5,#c98a6b)"><div class="scr">
+        <div class="appgrid">
+          <div class="app"><i style="background:#34c759"></i>Điện thoại</div><div class="app"><i style="background:#fff"></i>Ảnh</div><div class="app"><i style="background:#0a84ff"></i>Zalo</div><div class="app"><i style="background:#555"></i>Camera</div>
+          <div class="app"><i style="background:#06c755"></i>LINE</div><div class="app"><i style="background:#ff9500"></i>Đồng hồ</div><div class="app"><i style="background:#5ac8fa"></i>Thời tiết</div>
+          <div class="app"><img class="hl" src="../../public/apple-touch-icon.png">HistoryMemo</div>
+        </div></div></div>
+      <p>Từ nay <b>chỉ mở HistoryMemo bằng biểu tượng này</b>. Lần đầu bấm <b>Cho phép</b> camera, micro và thông báo.</p></div>
+  </div>
+  <div class=.box ok" style="margin-top:5mm">✅ <b>Kiểm tra:</b> đóng hẳn ứng dụng (vuốt lên để tắt), rồi bấm lại biểu tượng. Câu hỏi phải hiện ra ngay, không có màn hình đăng nhập. Nếu thấy “Chào mừng / Đăng nhập”, xem trang 2.</div>
+  <footer><span>HistoryMemo · Lina &amp; Daichi LLC</span><span>Hình là hình vẽ minh họa; iPhone của bạn có thể hơi khác.</span></footer>
+</section>
+
+<section class="page">
+  <header><img src="../../public/apple-touch-icon.png" alt="">
+    <div><h1>Vì sao iPhone “quên” tài khoản và cách sửa</h1>
+    <p class="sub">Dành cho người trong gia đình cài đặt giúp.</p></div></header>
+
+  <h2>iPhone lưu tài khoản ở đâu</h2>
+  <div class="box">
+    <p>HistoryMemo không có mật khẩu. <b>Đường link riêng</b> (trong mã QR) chứa một chìa khóa: <b>historymemo.vercel.app/?k=…</b>. Ai mở link này thì là người kể chuyện.</p>
+    <p>iPhone giữ chìa khóa này ở ba nơi riêng biệt, và chúng không dùng chung với nhau:</p>
+  </div>
+  <table style="margin-top:3mm">
+    <tr><th style="width:28%">Nơi lưu</th><th>Nhớ được gì</th><th style="width:30%">Rủi ro</th></tr>
+    <tr><td>Thẻ <b>Safari</b></td><td>Chìa khóa trong bộ nhớ trang web của Safari.</td><td>Safari có thể <b>xóa sau 7 ngày</b> không dùng; chế độ Riêng tư quên ngay.</td></tr>
+    <tr><td><b>Dấu trang</b></td><td>Chỉ nhớ địa chỉ đang hiện trên màn hình lúc lưu.</td><td>Nếu địa chỉ không có <b>?k=</b>, dấu trang mở ra màn hình đăng nhập.</td></tr>
+    <tr><td><b>Biểu tượng trên màn hình chính</b></td><td>Bộ nhớ <b>riêng</b>, tách khỏi Safari, cộng với địa chỉ lúc thêm.</td><td>Thêm từ địa chỉ không có <b>?k=</b> → trống, mở ra “Chào mừng / Đăng nhập”.</td></tr>
+  </table>
+
+  <h2>Lỗi trước đây (đã sửa ngày 26/12/2026)</h2>
+  <div class="box warn">
+    <p>Trước đây ứng dụng xóa <b>?k=…</b> khỏi địa chỉ sau khi mở. Dấu trang hoặc biểu tượng tạo sau đó chỉ lưu địa chỉ trống, không có chìa khóa, nên mở ra màn hình đăng nhập. Bây giờ ứng dụng giữ chìa khóa trong địa chỉ.</p>
+    <p><b>Biểu tượng hoặc dấu trang tạo trước ngày 26/12/2026 phải xóa đi và tạo lại</b> (các bước ở trang 1).</p>
+  </div>
+
+  <h2>Nếu vẫn hiện “Chào mừng / Đăng nhập”</h2>
+  <ul>
+    <li><b>Xóa biểu tượng cũ:</b> nhấn giữ biểu tượng → <b>Xóa ứng dụng</b> → <b>Xóa khỏi MH chính</b>. (Câu chuyện không mất: chúng được lưu trên mạng, không nằm trong điện thoại.)</li>
+    <li><b>Quét lại mã QR</b> (hoặc mở đường link riêng trong tin nhắn của gia đình), rồi làm lại bước 1–6.</li>
+    <li>Link mở trong <b>Zalo, LINE, Facebook hoặc Gmail</b>? Các ứng dụng này không tạo được biểu tượng. Bấm <b>•••</b> → <b>Mở trong Safari</b>, rồi làm tiếp.</li>
+    <li>Safari đang ở chế độ <b>Riêng tư</b> (thanh địa chỉ màu tối)? Chuyển sang thẻ thường trước.</li>
+    <li>Mất link? Gia đình xem lại mã QR và link trên trang quản lý, ở thẻ của người kể chuyện.</li>
+  </ul>
+
+  <h2>Giữ an toàn</h2>
+  <div class="box">Đường link riêng giống chìa khóa nhà: ai có link đều ghi âm được và xem được câu hỏi. Đừng gửi vào nhóm chat. Nếu lỡ gửi nhầm, hãy email cho chúng tôi để đổi chìa khóa.</div>
+  <footer><span>HistoryMemo · historymemo.vercel.app</span><span>Liên hệ: dvu@linadaichiagency.com</span></footer>
+</section>
+</div>
+</body>
+</html>

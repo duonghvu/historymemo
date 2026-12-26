@@ -143,3 +143,8 @@ No secrets in this file. Keys and passwords live only in Vercel env vars and App
 - Question: is the app easy for older people with poor hearing and little patience? Reviewed `app.js`: question shown as 32px text and read aloud (rate 0.85, "Hear again" pulses if sound is blocked); no login; one big button per screen; a story = 3 taps (Record → Stop → Send) plus a 3-2-1 countdown.
 - Weak points: the review screen after Stop (extra step, risk of a wrong tap); push reminders are easy to miss; read-aloud volume depends on media volume; 3-minute timer can feel like pressure.
 - Proposed "easy mode" per storyteller (admin setting): Stop sends at once with a 5-second "record again"; bigger text + "turn sound up" hint; "even 30 seconds is enough"; tip for families to do the first story together. Waiting for the user's go-ahead.
+
+## 2026-12-26: iPhone bookmark / home-screen icon lost the account
+- Cause: `home()` in `app.js` replaced the address with `/`, removing `?k=`. Safari bookmarks and "Add to Home Screen" save the address on screen, and an iPhone home-screen app has its own storage (not Safari's), so it opened the sign-in screen. Safari can also clear site storage after 7 days without use.
+- Fix: `home()` now keeps `/?k=<key>` in the address. Icons/bookmarks made before the fix must be deleted and added again.
+- Illustrated setup guide (drawings of iPhone screens), English + Vietnamese: source `marketing/guides/iphone-setup.html` (#en / #vi), PDFs `public/guides/iphone-setup-en.pdf` and `-vi.pdf` (live at /guides/…). Regenerate with headless Chrome `--print-to-pdf` (`--allow-file-access-from-files`).

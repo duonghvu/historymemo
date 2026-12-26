@@ -191,7 +191,10 @@ function urlB64(s) {
 // ─────────────────────────── today's question ───────────────────────────
 
 function home() {
-  if (location.search) history.replaceState(null, '', '/');
+  // Keep the private key in the address: Safari bookmarks and "Add to Home Screen" save this exact URL,
+  // and a home-screen app on iPhone does not share Safari's storage (and Safari may clear storage after 7 days).
+  const keep = k ? '/?k=' + encodeURIComponent(k) : '/';
+  if (location.pathname + location.search !== keep) history.replaceState(null, '', keep);
   if (S.waiting && !S.waitLater) return waitingScreen();
   if (S.rest) {
     render(`
