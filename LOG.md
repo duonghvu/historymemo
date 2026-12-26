@@ -149,3 +149,7 @@ No secrets in this file. Keys and passwords live only in Vercel env vars and App
 - Fix: `home()` now keeps `/?k=<key>` in the address. Icons/bookmarks made before the fix must be deleted and added again.
 - Illustrated setup guide (drawings of iPhone screens), English + Vietnamese: source `marketing/guides/iphone-setup.html` (#en / #vi), PDFs `public/guides/iphone-setup-en.pdf` and `-vi.pdf` (live at /guides/…). Regenerate with headless Chrome `--print-to-pdf` (`--allow-file-access-from-files`).
 - Later 2026-12-26: Japanese guide added (`#ja`, `public/guides/iphone-setup-ja.pdf`); each storyteller card on the admin page links the EN / VI / JA guide PDFs.
+
+## 2026-12-27: Android setup guide
+- `marketing/guides/android-setup.html` (#en / #vi / #ja, strings in one JS table) → `public/guides/android-setup-{en,vi,ja}.pdf`: Camera/Google Lens → Chrome (check `?k=`) → ⋮ → Add to Home screen / Install app → Install → open only from the icon. Page 2: Android shares storage between Chrome and the installed app, so the key is lost only if Chrome data is cleared, an Incognito tab was used, or the link opened inside Zalo/Facebook/Gmail; Samsung Internet steps (≡ → Add page to → Home screen).
+- Admin storyteller cards now link both guides (iPhone + Android) in EN / VI / JA.

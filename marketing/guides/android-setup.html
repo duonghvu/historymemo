@@ -1,0 +1,210 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>HistoryMemo – Android setup</title>
+<!-- Print: headless Chrome --print-to-pdf of android-setup.html#en, #vi or #ja. Pictures are drawings, not photos. -->
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #2a211b; background: #fff; }
+  .page { width: 210mm; height: 297mm; padding: 13mm 13mm 10mm; position: relative; overflow: hidden; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  header { display: flex; align-items: center; gap: 12px; border-bottom: 3px solid #b3261e; padding-bottom: 8px; }
+  header img { width: 46px; height: 46px; border-radius: 11px; }
+  h1 { font-size: 25px; margin: 0; line-height: 1.15; }
+  .sub { margin: 2px 0 0; color: #7a6a5d; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm 6mm; margin-top: 6mm; }
+  .step { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .num { width: 30px; height: 30px; border-radius: 50%; background: #b3261e; color: #fff; font-weight: 700; font-size: 17px;
+         display: flex; align-items: center; justify-content: center; margin-bottom: 4px; }
+  .step p { font-size: 13.5px; line-height: 1.35; margin: 6px 0 0; }
+  .step b { color: #b3261e; }
+
+  /* phone drawing */
+  .phone { width: 44mm; height: 84mm; border: 5px solid #1c1c1e; border-radius: 24px; background: #fbf6ee; position: relative; overflow: hidden;
+           box-shadow: 0 3px 8px rgba(0,0,0,.15); font-size: 9px; }
+  .phone::before { content: ""; position: absolute; top: 5px; left: 50%; transform: translateX(-50%); width: 46px; height: 13px; background: #1c1c1e; border-radius: 9px; z-index: 5; }
+  .scr { position: absolute; inset: 0; padding: 24px 8px 8px; display: flex; flex-direction: column; gap: 6px; }
+  .dark { background: #111; color: #fff; }
+  .hl { outline: 3px solid #e8a400; outline-offset: 1px; border-radius: 7px; box-shadow: 0 0 0 7px rgba(232,164,0,.25); }
+  .tap { position: absolute; font-size: 20px; z-index: 6; }
+  .q { font-family: Georgia, serif; font-weight: 600; font-size: 12px; line-height: 1.25; }
+  .meta { color: #c9962b; font-weight: 700; font-size: 7px; letter-spacing: .04em; text-transform: uppercase; }
+  .btn { background: #b3261e; color: #fff; border-radius: 9px; padding: 10px 4px; text-align: center; font-weight: 700; font-size: 10px; }
+  .soft { background: #f3e7d3; border-radius: 8px; padding: 6px; text-align: center; font-size: 8.5px; }
+  .bar { position: absolute; left: 6px; right: 6px; bottom: 6px; background: rgba(255,255,255,.96); border-radius: 14px; padding: 5px 6px;
+         box-shadow: 0 1px 4px rgba(0,0,0,.2); display: flex; align-items: center; gap: 5px; font-size: 8px; color: #333; }
+  .bar .url { flex: 1; background: #ececf0; border-radius: 9px; padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ico { width: 17px; height: 17px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #0a63d8; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #f2f2f7; border-radius: 14px 14px 0 0; padding: 8px 7px 10px; box-shadow: 0 -2px 8px rgba(0,0,0,.2); }
+  .row { background: #fff; padding: 6px 7px; display: flex; justify-content: space-between; font-size: 8.5px; border-bottom: 1px solid #e5e5ea; }
+  .row:first-child { border-radius: 8px 8px 0 0; } .row:last-child { border-radius: 0 0 8px 8px; border: 0; }
+  .grp { margin-top: 5px; }
+  .appgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 4px; margin-top: 6px; }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 6px; color: #fff; }
+  .app i { width: 26px; height: 26px; border-radius: 7px; display: block; }
+  .app img { width: 26px; height: 26px; border-radius: 7px; }
+  .alert { background: rgba(245,245,247,.97); color: #000; border-radius: 12px; text-align: center; margin: auto 4px; overflow: hidden; }
+  .alert .t { padding: 9px 7px 7px; font-size: 8.5px; font-weight: 700; line-height: 1.3; }
+  .alert .b { display: flex; border-top: 1px solid #ccc; font-size: 9px; color: #0a63d8; }
+  .alert .b span { flex: 1; padding: 6px 0; }
+  .alert .b span + span { border-left: 1px solid #ccc; font-weight: 700; }
+  .toggle { width: 22px; height: 13px; border-radius: 7px; background: #34c759; position: relative; }
+  .toggle::after { content: ""; position: absolute; right: 1px; top: 1px; width: 11px; height: 11px; border-radius: 50%; background: #fff; }
+
+  /* page 2 */
+  h2 { font-size: 18px; margin: 7mm 0 2mm; color: #b3261e; }
+  .box { border: 2px solid #eadfcd; background: #fffdf9; border-radius: 12px; padding: 10px 14px; font-size: 14px; line-height: 1.45; }
+  .box p { margin: 0 0 6px; } .box p:last-child { margin: 0; }
+  ul { margin: 4px 0 0; padding-left: 20px; } li { margin: 4px 0; font-size: 14px; line-height: 1.4; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .warn { background: #fdecea; border-color: #f1c2bd; }
+  .ok { background: #eef8ee; border-color: #c4e3c4; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td, th { border: 1px solid #eadfcd; padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: #f3e7d3; }
+  footer { position: absolute; left: 13mm; right: 13mm; bottom: 8mm; font-size: 10.5px; color: #7a6a5d; display: flex; justify-content: space-between; }
+  [data-l] { display: none; }
+  body.en [data-l="en"], body.vi [data-l="vi"], body.ja [data-l="ja"] { display: block; }
+  body.ja { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", -apple-system, sans-serif; }
+
+  .phone { height: 80mm; border-radius: 18px; }
+  .phone::before { width: 8px; height: 8px; border-radius: 50%; top: 4px; }
+  .scr { padding-top: 16px; }
+  .grid { gap: 3mm 6mm; margin-top: 5mm; }
+  footer { bottom: 5mm; }
+  .dlg span { white-space: nowrap; }
+  .abar { display: flex; align-items: center; gap: 4px; background: #fff; margin: -6px -8px 4px; padding: 5px 6px; border-bottom: 1px solid #e0e0e0; font-size: 8px; }
+  .abar .url { flex: 1; background: #f1f3f4; border-radius: 10px; padding: 4px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #333; }
+  .menu { position: absolute; top: 40px; right: 6px; width: 78%; background: #fff; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,.3); overflow: hidden; }
+  .menu .row { border-radius: 0 !important; }
+  .dlg { background: #fff; border-radius: 14px; margin: auto 6px; padding: 10px; font-size: 8.5px; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script>
+const T = {
+en: {
+  t1: 'Put HistoryMemo on an Android phone', s1: '5 minutes, once. Do it together with the storyteller. You need the QR code or private link from the family.',
+  meta: 'Childhood · Question 1 of 56', q: 'Where were you born? What do you remember about your first home?', qs: 'Where were you born?…', hear: '🔊 Hear again', rec: '🎥 Record video',
+  menu: ['New tab', 'New Incognito tab', 'History', 'Downloads', 'Bookmarks'], add: 'Add to Home screen', set: 'Settings',
+  dlgT: 'Install app?', cancel: 'Cancel', install: 'Install', apps: ['Phone', 'Photos', 'Zalo', 'Camera', 'Messages', 'Clock', 'Weather'],
+  st: [
+   'Open the <b>Camera</b> app and point it at the QR code. Tap the <b>link</b> that appears. (No link? Use <b>Google Lens</b>.)',
+   'It opens in <b>Chrome</b> with the first question. Check the address shows <b>?k=</b> (that is the private key).',
+   'Tap the <b>⋮</b> menu (three dots, top right).',
+   'Tap <b>Add to Home screen</b> (on some phones: <b>Install app</b>).',
+   'If asked, choose <b>Install</b> (not “Create shortcut”). Tap <b>Install</b> or <b>Add</b>.',
+   'From now on, open HistoryMemo <b>only from this icon</b>. Tap <b>Allow</b> for camera, microphone and notifications.'],
+  check: '✅ <b>Check:</b> close the app (swipe it away in recent apps), then tap the icon again. The question should appear straight away, with no sign-in screen. If you see “Welcome / Sign in”, go to page 2.',
+  note: 'Pictures are drawings; your phone may look slightly different.',
+  t2: 'If Android “forgets” the account, and other phones', s2: 'For the family member who sets it up.',
+  h1: 'How Android stores it',
+  b1: '<p>HistoryMemo has no password. The <b>private link</b> (in the QR code) contains a key: <b>historymemo.vercel.app/?k=…</b>. Whoever opens that link is the storyteller.</p><p>On Android, the installed icon and Chrome <b>share the same storage</b>, so it is simpler than on iPhone. The key is lost only if:</p>',
+  risks: ['Chrome’s data is cleared (Settings → Privacy → <b>Clear browsing data</b> → “Cookies and site data”), or a cleaner app clears it.',
+          'The link was opened in an <b>Incognito</b> tab, which forgets everything when closed.',
+          'The link was opened inside <b>Zalo, Facebook, Messenger or Gmail</b>; those apps keep their own storage and cannot add icons.'],
+  h2: 'If it shows “Welcome / Sign in”',
+  fix: ['<b>Remove the old icon:</b> press and hold it → <b>Uninstall</b> or <b>Remove</b>. (The stories are safe: they are stored online, not on the phone.)',
+        '<b>Scan the QR code again</b> (or open the private link from the family’s message) and repeat steps 1–6.',
+        'Opened inside <b>Zalo / Facebook / Gmail</b>? Tap <b>⋮</b> → <b>Open in browser</b> (or “Open in Chrome”), then continue.',
+        'Lost the link? The family can find the QR code and link again on the admin page, on the storyteller’s card.'],
+  h3: 'Samsung phones (Samsung Internet browser)',
+  sam: 'If the link opens in <b>Samsung Internet</b> instead of Chrome: tap <b>≡</b> (bottom right) → <b>Add page to</b> → <b>Home screen</b> → <b>Add</b>. Or open the link in Chrome and follow page 1.',
+  h4: 'Keep it safe', safe: 'The private link works like a house key: anyone with it can record and see the questions. Do not post it in group chats. If it was shared by mistake, email us and we will change the key.',
+  contact: 'Questions:' },
+vi: {
+  t1: 'Đưa HistoryMemo lên điện thoại Android', s1: 'Làm một lần, khoảng 5 phút. Nên làm cùng ông bà / cha mẹ. Cần mã QR hoặc đường link riêng mà gia đình gửi.',
+  meta: 'Tuổi thơ · Câu 1 / 56', q: 'Má sinh ra ở đâu? Căn nhà đầu tiên má nhớ trông như thế nào?', qs: 'Má sinh ra ở đâu?…', hear: '🔊 Nghe lại', rec: '🎥 Quay video',
+  menu: ['Thẻ mới', 'Thẻ ẩn danh mới', 'Lịch sử', 'Tệp đã tải xuống', 'Dấu trang'], add: 'Thêm vào màn hình chính', set: 'Cài đặt',
+  dlgT: 'Cài đặt ứng dụng?', cancel: 'Hủy', install: 'Cài đặt', apps: ['Điện thoại', 'Ảnh', 'Zalo', 'Camera', 'Tin nhắn', 'Đồng hồ', 'Thời tiết'],
+  st: [
+   'Mở ứng dụng <b>Camera</b>, hướng vào mã QR. Bấm vào <b>đường link</b> hiện ra. (Không thấy link? Dùng <b>Google Lens</b>.)',
+   'Trang mở trong <b>Chrome</b> với câu hỏi đầu tiên. Kiểm tra địa chỉ có <b>?k=</b> (đó là chìa khóa riêng).',
+   'Bấm nút <b>⋮</b> (ba chấm, góc trên bên phải).',
+   'Bấm <b>Thêm vào màn hình chính</b> (một số máy: <b>Cài đặt ứng dụng</b>).',
+   'Nếu được hỏi, chọn <b>Cài đặt</b> (không chọn “Tạo lối tắt”). Bấm <b>Cài đặt</b> hoặc <b>Thêm</b>.',
+   'Từ nay <b>chỉ mở HistoryMemo bằng biểu tượng này</b>. Bấm <b>Cho phép</b> camera, micro và thông báo.'],
+  check: '✅ <b>Kiểm tra:</b> đóng ứng dụng (vuốt bỏ trong danh sách ứng dụng gần đây), rồi bấm lại biểu tượng. Câu hỏi phải hiện ra ngay, không có màn hình đăng nhập. Nếu thấy “Chào mừng / Đăng nhập”, xem trang 2.',
+  note: 'Hình là hình vẽ minh họa; điện thoại của bạn có thể hơi khác.',
+  t2: 'Nếu Android “quên” tài khoản, và máy Samsung', s2: 'Dành cho người trong gia đình cài đặt giúp.',
+  h1: 'Android lưu tài khoản thế nào',
+  b1: '<p>HistoryMemo không có mật khẩu. <b>Đường link riêng</b> (trong mã QR) chứa một chìa khóa: <b>historymemo.vercel.app/?k=…</b>. Ai mở link này thì là người kể chuyện.</p><p>Trên Android, biểu tượng đã cài và Chrome <b>dùng chung bộ nhớ</b>, nên đơn giản hơn iPhone. Chìa khóa chỉ mất khi:</p>',
+  risks: ['Dữ liệu Chrome bị xóa (Cài đặt → Quyền riêng tư → <b>Xóa dữ liệu duyệt web</b> → “Cookie và dữ liệu trang web”), hoặc ứng dụng dọn dẹp xóa đi.',
+          'Link được mở trong thẻ <b>ẩn danh</b>, đóng là quên hết.',
+          'Link được mở bên trong <b>Zalo, Facebook, Messenger hoặc Gmail</b>; các ứng dụng này có bộ nhớ riêng và không tạo được biểu tượng.'],
+  h2: 'Nếu hiện “Chào mừng / Đăng nhập”',
+  fix: ['<b>Xóa biểu tượng cũ:</b> nhấn giữ biểu tượng → <b>Gỡ cài đặt</b> hoặc <b>Xóa</b>. (Câu chuyện không mất: chúng được lưu trên mạng, không nằm trong điện thoại.)',
+        '<b>Quét lại mã QR</b> (hoặc mở đường link riêng trong tin nhắn của gia đình), rồi làm lại bước 1–6.',
+        'Link mở trong <b>Zalo / Facebook / Gmail</b>? Bấm <b>⋮</b> → <b>Mở bằng trình duyệt</b> (hoặc “Mở trong Chrome”), rồi làm tiếp.',
+        'Mất link? Gia đình xem lại mã QR và link trên trang quản lý, ở thẻ của người kể chuyện.'],
+  h3: 'Máy Samsung (trình duyệt Samsung Internet)',
+  sam: 'Nếu link mở trong <b>Samsung Internet</b> thay vì Chrome: bấm <b>≡</b> (góc dưới bên phải) → <b>Thêm trang vào</b> → <b>Màn hình chờ</b> → <b>Thêm</b>. Hoặc mở link bằng Chrome và làm theo trang 1.',
+  h4: 'Giữ an toàn', safe: 'Đường link riêng giống chìa khóa nhà: ai có link đều ghi âm được và xem được câu hỏi. Đừng gửi vào nhóm chat. Nếu lỡ gửi nhầm, hãy email cho chúng tôi để đổi chìa khóa.',
+  contact: 'Liên hệ:' },
+ja: {
+  t1: 'HistoryMemo を Android スマホに置く', s1: '最初に一度だけ、約5分。ご本人と一緒に行ってください。ご家族から届いた QR コードか専用リンクが必要です。',
+  meta: '子どもの頃 · 質問 1 / 56', q: 'どこで生まれましたか？最初の家について何を覚えていますか？', qs: 'どこで生まれましたか？…', hear: '🔊 もう一度聞く', rec: '🎥 動画で話す',
+  menu: ['新しいタブ', '新しいシークレット タブ', '履歴', 'ダウンロード', 'ブックマーク'], add: 'ホーム画面に追加', set: '設定',
+  dlgT: 'アプリをインストールしますか？', cancel: 'キャンセル', install: 'インストール', apps: ['電話', 'フォト', 'メール', 'カメラ', 'LINE', '時計', '天気'],
+  st: [
+   '<b>カメラ</b>アプリを開いて QR コードに向け、表示された<b>リンク</b>をタップ。（出ないときは <b>Google レンズ</b>で。）',
+   '<b>Chrome</b> で最初の質問が開きます。アドレスに <b>?k=</b>（専用の鍵）があることを確認します。',
+   '右上の <b>⋮</b>（縦の3つの点）をタップ。',
+   '<b>ホーム画面に追加</b>をタップ（機種によっては<b>アプリをインストール</b>）。',
+   '選択が出たら<b>インストール</b>を選びます（「ショートカットを作成」ではなく）。<b>インストール</b>または<b>追加</b>をタップ。',
+   'これからは<b>このアイコンからだけ開きます</b>。カメラ・マイク・通知を<b>許可</b>します。'],
+  check: '✅ <b>確認：</b>アプリを閉じて（最近使ったアプリから上にスワイプ）、もう一度アイコンをタップ。ログイン画面なしで、すぐ質問が出れば完了です。「ようこそ／ログイン」が出たら2ページ目へ。',
+  note: '図はイメージです。実際の画面と少し違うことがあります。',
+  t2: 'Android がアカウントを「忘れる」とき・Galaxy の場合', s2: '設定をするご家族の方へ',
+  h1: 'Android はどこに保存しているか',
+  b1: '<p>HistoryMemo にはパスワードがありません。<b>専用リンク</b>（QR コードの中身）に鍵が入っています：<b>historymemo.vercel.app/?k=…</b>。このリンクを開いた人が語り手として記録されます。</p><p>Android では、インストールしたアイコンと Chrome が<b>同じストレージを共有</b>するので、iPhone より簡単です。鍵が消えるのは次の場合だけです：</p>',
+  risks: ['Chrome のデータを消したとき（設定 → プライバシー → <b>閲覧履歴データの削除</b> →「Cookie とサイトデータ」）、またはお掃除アプリが消したとき。',
+          '<b>シークレット</b>タブで開いたとき（閉じるとすべて消えます）。',
+          '<b>LINE・Facebook・Gmail</b> などのアプリ内で開いたとき（独自のストレージで、アイコンも作れません）。'],
+  h2: '「ようこそ／ログイン」が出るとき',
+  fix: ['<b>古いアイコンを削除：</b>アイコンを長押し →<b>アンインストール</b>または<b>削除</b>。（お話は消えません。スマホではなくオンラインに保存されています。）',
+        '<b>QR コードをもう一度読み取る</b>（またはご家族のメッセージの専用リンクを開く）→ 手順1〜6をやり直します。',
+        '<b>LINE・Facebook・Gmail</b> の中で開いた？ <b>⋮</b> →<b>ブラウザで開く</b>（または「Chrome で開く」）を選んでから続けます。',
+        'リンクをなくした？ ご家族が管理ページの語り手のカードで QR コードとリンクを確認できます。'],
+  h3: 'Galaxy（Samsung インターネット）の場合',
+  sam: 'Chrome ではなく <b>Samsung インターネット</b>で開いたとき：右下の <b>≡</b> →<b>ページを追加</b>→<b>ホーム画面</b>→<b>追加</b>。または Chrome でリンクを開いて1ページ目の手順へ。',
+  h4: '安全のために', safe: '専用リンクは家の鍵と同じです。持っている人は誰でも録音でき、質問も見られます。グループチャットには載せないでください。誤って共有したときはメールでご連絡ください。鍵を変更します。',
+  contact: 'お問い合わせ：' } };
+
+const L = location.hash.slice(1) || 'en', t = T[L];
+document.body.className = L;
+const icon = '../../public/apple-touch-icon.png';
+const abar = (u, hl) => `<div class="abar"><span class="${hl === 'url' ? 'url hl' : 'url'}">historymemo.vercel.app/?k=…</span><span class="ico ${hl === 'menu' ? 'hl' : ''}" style="color:#333">⋮</span></div>`;
+const app = (extra = '') => `<div class="meta">${t.meta}</div>${extra}`;
+const phones = [
+  `<div class="phone dark"><div class="scr" style="justify-content:center;align-items:center">
+     <div style="width:70px;height:70px;background:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/14px 14px;border:6px solid #fff"></div>
+     <div class="hl" style="position:absolute;bottom:52px;background:#fff;color:#1a73e8;border-radius:12px;padding:5px 9px;font-weight:700;font-size:8px">🔗 historymemo.vercel.app</div>
+     <div style="position:absolute;bottom:14px;width:30px;height:30px;border-radius:50%;border:3px solid #fff"></div></div></div>`,
+  `<div class="phone"><div class="scr">${abar('', 'url')}${app(`<div class="q">${t.q}</div><div class="soft">${t.hear}</div><div class="btn">${t.rec}</div>`)}</div></div>`,
+  `<div class="phone"><div class="scr">${abar('', 'menu')}${app(`<div class="q">${t.qs}</div><div class="btn">${t.rec}</div>`)}<span class="tap" style="right:2px;top:40px">👆</span></div></div>`,
+  `<div class="phone"><div class="scr">${abar('')}<div class="menu">${t.menu.map(m => `<div class="row">${m}</div>`).join('')}<div class="row hl"><b>${t.add}</b></div><div class="row">${t.set}</div></div></div></div>`,
+  `<div class="phone"><div class="scr" style="background:#777"><div class="dlg"><div style="font-size:10px;font-weight:700">${t.dlgT}</div>
+     <div style="display:flex;gap:6px;align-items:center;margin:8px 0"><img src="${icon}" style="width:26px;border-radius:6px"><span><b>HistoryMemo</b><br><span style="color:#666">historymemo.vercel.app</span></span></div>
+     <div style="display:flex;justify-content:flex-end;gap:10px;color:#1a73e8;font-weight:700"><span>${t.cancel}</span><span class="hl" style="padding:0 4px">${t.install}</span></div></div></div></div>`,
+  `<div class="phone" style="background:linear-gradient(160deg,#2f6b5a,#c7b37a)"><div class="scr"><div class="appgrid">
+     ${t.apps.map((a, i) => `<div class="app"><i style="background:${['#34a853','#fff','#0a84ff','#555','#06c755','#ff9500','#5ac8fa'][i]};border-radius:50%"></i>${a}</div>`).join('')}
+     <div class="app"><img class="hl" src="${icon}" style="border-radius:50%">HistoryMemo</div></div></div></div>`];
+const head = (h, s) => `<header><img src="${icon}" alt=""><div><h1>${h}</h1><p class="sub">${s}</p></div></header>`;
+document.getElementById('out').innerHTML = `
+<section class="page">${head(t.t1, t.s1)}
+  <div class="grid">${phones.map((p, i) => `<div class="step"><div class="num">${i + 1}</div>${p}<p>${t.st[i]}</p></div>`).join('')}</div>
+  <div class="box ok" style="margin-top:5mm">${t.check}</div>
+  <footer><span>HistoryMemo · Lina &amp; Daichi LLC</span><span>${t.note}</span></footer></section>
+<section class="page">${head(t.t2, t.s2)}
+  <h2>${t.h1}</h2><div class="box">${t.b1}<ul>${t.risks.map(r => `<li>${r}</li>`).join('')}</ul></div>
+  <h2>${t.h2}</h2><ul>${t.fix.map(r => `<li>${r}</li>`).join('')}</ul>
+  <h2>${t.h3}</h2><div class="box">${t.sam}</div>
+  <h2>${t.h4}</h2><div class="box">${t.safe}</div>
+  <footer><span>HistoryMemo · historymemo.vercel.app</span><span>${t.contact} dvu@linadaichiagency.com</span></footer></section>`;
+</script>
+</body>
+</html>
