@@ -17,7 +17,10 @@
     (function () {
       var k = new URLSearchParams(location.search).get('k');
       try { if (k) localStorage.setItem('k', k); else k = localStorage.getItem('k'); } catch (e) {}
-      if (k) document.getElementById('manifest').href = '/api/manifest?k=' + encodeURIComponent(k);
+      var ul = null; try { ul = localStorage.getItem('ul'); } catch (e) {}
+      var names = { vi: 'Hồi Ký', ja: 'DENKI' };
+      if (k) document.getElementById('manifest').href = '/api/manifest?k=' + encodeURIComponent(k) + (ul ? '&lang=' + ul : '');
+      if (names[ul]) document.querySelector('meta[name="apple-mobile-web-app-title"]').content = names[ul];
     })();
   </script>
   <link rel="stylesheet" href="/style.css">

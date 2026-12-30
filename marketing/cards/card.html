@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>HistoryMemo – business card</title>
+<!-- Print: headless Chrome --print-to-pdf with --allow-file-access-from-files.
+     card.html#vi        → 2 pages, 91 × 55 mm (front, back) for a print shop
+     card.html#vi-sheet  → 2 A4 pages, 10 cards each (front, back) for home printing on card paper
+     QR codes: qr-join-<lang>.svg made by tools/qr.py → /join.html?lang=<lang>&s=card-<lang> -->
+<style id="size"></style>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #2a211b; }
+  body.ja { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif; }
+  .card { width: 91mm; height: 55mm; position: relative; overflow: hidden; background: #fbf6ee; }
+  .front { padding: 6mm 6.5mm; display: flex; flex-direction: column; }
+  .front::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2.2mm; background: #b3261e; }
+  .brand { display: flex; align-items: center; gap: 3mm; }
+  .brand img { width: 12mm; height: 12mm; border-radius: 2.8mm; }
+  .name { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 25pt; font-weight: 700; line-height: 1; letter-spacing: -.01em; }
+  body.ja .name { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; }
+  .by { font-size: 7pt; color: #7a6a5d; margin-top: 1mm; letter-spacing: .03em; }
+  .tag { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-size: 12pt; line-height: 1.3; margin-top: auto; }
+  body.ja .tag { font-family: "Hiragino Mincho ProN", serif; font-size: 11pt; }
+  .what { font-size: 7.3pt; color: #7a6a5d; margin-top: 2mm; }
+  .back { background: #fff; padding: 5mm; display: flex; gap: 4.5mm; align-items: center; border-top: 2.2mm solid #b3261e; }
+  .back img.qr { width: 34mm; height: 34mm; flex: none; }
+  .scan { font-size: 13pt; font-weight: 800; color: #b3261e; line-height: 1.2; }
+  .how { font-size: 7.8pt; line-height: 1.4; margin-top: 2mm; }
+  .free { display: inline-block; background: #f3e7d3; border-radius: 99px; padding: .6mm 2.4mm; font-size: 7.3pt; font-weight: 700; margin-top: 2mm; }
+  .web { font-size: 7.3pt; color: #7a6a5d; margin-top: 2.5mm; line-height: 1.4; }
+  .web b { color: #2a211b; }
+  /* single card: one card per page */
+  body.single .card { page-break-after: always; }
+  /* sheet: 2 × 5 on A4 with thin cut lines */
+  .sheet { width: 210mm; height: 297mm; padding: 11mm 14mm; display: grid; grid-template-columns: repeat(2, 91mm); grid-auto-rows: 55mm; justify-content: center; page-break-after: always; }
+  .sheet .card { outline: .1mm dashed #bbb; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script>
+const T = {
+  vi: { name: 'Hồi Ký', by: 'HISTORYMEMO · HỒI KÝ GIA ĐÌNH', tag: 'Chuyện đời bạn,<br>bằng chính giọng của bạn.',
+        what: 'Mỗi ngày một câu hỏi · kể bằng giọng nói hoặc video · Tiếng Việt · English · 日本語',
+        scan: 'Quét mã để dùng thử miễn phí', how: 'Đăng ký 1 phút, nhận ngay đường link ghi âm riêng. Không cần cài ứng dụng.', free: '12 câu hỏi miễn phí' },
+  en: { name: 'HistoryMemo', by: 'FAMILY MEMOIRS, TOLD ALOUD', tag: 'Your life story,<br>in your own voice.',
+        what: 'One question a day · answer by voice or video · English · Tiếng Việt · 日本語',
+        scan: 'Scan for the free trial', how: 'Sign up in 1 minute and get your private recording link at once. Nothing to install.', free: '12 free questions' },
+  ja: { name: 'DENKI', by: '伝記 · HISTORYMEMO', tag: 'あなたの人生を、<br>あなたの声で。',
+        what: '1日1問 · 声か動画で答えるだけ · 日本語 · English · Tiếng Việt',
+        scan: '読み取って無料体験', how: '1分で登録、すぐに専用の録音リンクが届きます。アプリのインストールは不要です。', free: '12問まで無料' },
+};
+const [lang, mode] = (location.hash.slice(1) || 'vi').split('-');
+const t = T[lang] || T.vi;
+document.body.className = `${lang} ${mode === 'sheet' ? 'sheetmode' : 'single'}`;
+document.getElementById('size').textContent = mode === 'sheet' ? '@page { size: A4; margin: 0; }' : '@page { size: 91mm 55mm; margin: 0; }';
+const front = `<div class="card front"><div class="brand"><img src="../../public/apple-touch-icon.png" alt="">
+  <div><div class="name">${t.name}</div><div class="by">${t.by}</div></div></div>
+  <div class="tag">${t.tag}</div><div class="what">${t.what}</div></div>`;
+const back = `<div class="card back"><img class="qr" src="qr-join-${lang}.svg" alt="QR">
+  <div><div class="scan">${t.scan}</div><div class="how">${t.how}</div><div class="free">${t.free}</div>
+  <div class="web"><b>historymemo.vercel.app</b><br>dvu@linadaichiagency.com · Lina &amp; Daichi LLC</div></div></div>`;
+document.getElementById('out').innerHTML = mode === 'sheet'
+  ? `<div class="sheet">${front.repeat(10)}</div><div class="sheet">${back.repeat(10)}</div>`
+  : front + back;
+</script>
+</body>
+</html>

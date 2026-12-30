@@ -62,6 +62,7 @@ async function boot() {
   try {
     const me = await api('me', { tz: phoneTz() }, k);   // reminders follow the phone's time zone
     take(me); S.maxSeconds = me.maxSeconds || 180;
+    homeName();
     S.waiting = (await pending.list()).length;
     if (S.waiting && navigator.onLine !== false) return sendWaiting();   // finish earlier stories first, by itself
   } catch (err) {
@@ -81,6 +82,15 @@ function next() {
 
 function phoneTz() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; } }
 
+/** Name under the home-screen icon, in the storyteller's language (iPhone reads the meta tag, Android the manifest). */
+const HOME_NAME = { en: 'HistoryMemo', vi: 'Hồi Ký', ja: 'DENKI' };
+function homeName() {
+  const l = HOME_NAME[L()] ? L() : 'en';
+  try { localStorage.setItem('ul', l); } catch {}
+  const m = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+  if (m) m.content = HOME_NAME[l];
+  if (k) $('#manifest').href = '/api/manifest?k=' + encodeURIComponent(k) + '&lang=' + l;
+}
 function forget() { k = null; try { localStorage.removeItem('k'); } catch {} }
 
 // ─────────────────────────── sign in ───────────────────────────

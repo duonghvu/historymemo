@@ -153,3 +153,11 @@ No secrets in this file. Keys and passwords live only in Vercel env vars and App
 ## 2026-12-27: Android setup guide
 - `marketing/guides/android-setup.html` (#en / #vi / #ja, strings in one JS table) → `public/guides/android-setup-{en,vi,ja}.pdf`: Camera/Google Lens → Chrome (check `?k=`) → ⋮ → Add to Home screen / Install app → Install → open only from the icon. Page 2: Android shares storage between Chrome and the installed app, so the key is lost only if Chrome data is cleared, an Incognito tab was used, or the link opened inside Zalo/Facebook/Gmail; Samsung Internet steps (≡ → Add page to → Home screen).
 - Admin storyteller cards now link both guides (iPhone + Android) in EN / VI / JA.
+
+## 2026-12-30: sign-up QR codes, business cards, Vietnamese home-screen name
+- Sign-up needs no admin work: the QR opens `/join.html?lang=<l>&s=card-<l>`, the person fills the form and gets a Mini-trial link at once (`trialAccount_`). The question language is now pre-ticked from `?lang=`.
+- QR codes (verified with CoreImage): `public/qr/join-{vi,en,ja}.png`, SVG in `marketing/cards/`.
+- Business cards 91 × 55 mm, front + back, `marketing/cards/card.html#<lang>` (or `#<lang>-sheet` = A4, 10 per page): `public/cards/card-{vi,en,ja}.pdf` (print shop) and `cards-{vi,en,ja}-A4.pdf` (home printing). No personal name on the card yet.
+- Home-screen name follows the storyteller's language: vi "Hồi Ký", ja "DENKI", en "HistoryMemo" (`HOME_NAME` in app.js + join.html, `NAMES` in api/manifest.js; iPhone reads the apple-mobile-web-app-title meta, Android the manifest). Avoided "Chuyện Đời": without accents it reads "chuyển đổi" and App Store search for it returns converter apps; "hồi ký" had no memoir app.
+- Join "ready" page: "Send the link to myself" (share sheet: Zalo, messages, email), the icon name, and links to the iPhone/Android guide PDFs.
+- Checked on the mock server: Vietnamese QR → form (Vietnamese pre-ticked) → link → app opens in Vietnamese, address keeps ?k=, iPhone title "Hồi Ký", manifest short_name "Hồi Ký".
