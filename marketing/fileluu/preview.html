@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File Lưu – bản xem thử</title>
+<style>
+  :root { --g:#0E7C66; --g2:#E6F4F0; --ink:#1d2421; --mut:#5d6b66; --bg:#f4f1ea; --zalo:#0068FF; --red:#d8342c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { display:flex; gap:32px; justify-content:center; align-items:flex-start; padding:24px; flex-wrap:wrap; }
+  .phone { width:390px; height:800px; background:#fff; border-radius:44px; border:12px solid #111; position:relative; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,.25); flex:none; }
+  .scr { position:absolute; inset:0; overflow-y:auto; padding:22px 20px 100px; font-size:20px; line-height:1.4; }
+  .notes { width:380px; font-size:15px; line-height:1.5; }
+  .notes h1 { font-size:22px; margin:0 0 4px; }
+  .notes h2 { font-size:16px; margin:18px 0 6px; }
+  .notes .step { background:#fff; border-radius:12px; padding:12px 14px; margin:8px 0; border-left:5px solid #ccc; cursor:pointer; }
+  .notes .step.on { border-left-color:var(--g); background:#fbfffd; }
+  .notes .step b { display:block; }
+  .notes small { color:var(--mut); }
+  h2.t { font-size:28px; margin:8px 0 6px; line-height:1.2; }
+  p.s { color:var(--mut); margin:0 0 18px; font-size:18px; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:68px; border:0; border-radius:18px; font-size:22px; font-weight:700; cursor:pointer; margin:10px 0; font-family:inherit; }
+  .btn.pri { background:var(--g); color:#fff; }
+  .btn.sec { background:var(--g2); color:var(--g); }
+  .btn.zalo { background:var(--zalo); color:#fff; }
+  .btn.msg { background:linear-gradient(90deg,#0099FF,#A033FF,#FF5280); color:#fff; }
+  .btn.ghost { background:none; color:var(--mut); font-size:18px; font-weight:500; min-height:56px; }
+  .btn.red { background:var(--red); color:#fff; }
+  .row { display:flex; gap:12px; }
+  .row .btn { flex:1; }
+  .card { border-radius:22px; padding:18px; margin:12px 0; }
+  .card.memo { background:#FFF6E5; }
+  .card.diary { background:var(--g2); }
+  .lab { font-size:14px; font-weight:800; letter-spacing:.06em; color:var(--mut); text-transform:uppercase; }
+  .q { font-size:27px; font-weight:700; line-height:1.25; margin:8px 0 6px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:999px; background:#eee; font-size:18px; margin:4px 6px 4px 0; border:2px solid transparent; cursor:pointer; font-family:inherit; }
+  .chip.on { background:var(--g); color:#fff; }
+  input.big { width:100%; font-size:24px; padding:16px; border-radius:14px; border:2px solid #ccd; font-family:inherit; }
+  .gender { display:flex; gap:12px; }
+  .gender button { flex:1; min-height:84px; font-size:24px; font-weight:700; border-radius:18px; border:3px solid #ccd; background:#fff; cursor:pointer; font-family:inherit; }
+  .gender button.on { border-color:var(--g); background:var(--g2); color:var(--g); }
+  .years { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
+  .years button { min-height:56px; font-size:19px; border-radius:12px; border:2px solid #ccd; background:#fff; cursor:pointer; font-family:inherit; }
+  .years button.on { background:var(--g); color:#fff; border-color:var(--g); }
+  .f { margin:18px 0 8px; font-weight:700; }
+  .nav { position:absolute; left:0; right:0; bottom:0; display:flex; background:#fff; border-top:1px solid #e3e3e3; padding:8px 4px 18px; }
+  .nav button { flex:1; background:none; border:0; font-size:15px; color:var(--mut); display:flex; flex-direction:column; align-items:center; gap:2px; min-height:60px; cursor:pointer; font-family:inherit; }
+  .nav button span { font-size:28px; }
+  .nav button.on { color:var(--g); font-weight:700; }
+  .rec { text-align:center; padding-top:40px; }
+  .dot { width:150px; height:150px; border-radius:50%; background:#fde8e6; margin:30px auto; display:flex; align-items:center; justify-content:center; font-size:64px; animation:pulse 1.4s infinite; }
+  .cam { height:300px; border-radius:22px; background:linear-gradient(160deg,#4a5a55,#25302c); color:#fff; display:flex; align-items:flex-end; justify-content:center; padding:14px; font-size:16px; margin-bottom:10px; }
+  @keyframes pulse { 50% { transform:scale(1.08); } }
+  .timer { font-size:48px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .spin { width:70px; height:70px; border:8px solid var(--g2); border-top-color:var(--g); border-radius:50%; animation:sp 1s linear infinite; margin:120px auto 20px; }
+  @keyframes sp { to { transform:rotate(360deg); } }
+  .note { background:#fff; border:2px solid #eee; border-radius:16px; padding:14px; margin:10px 0; }
+  .note .k { font-weight:800; }
+  .note .d { color:var(--mut); font-size:15px; margin-top:6px; display:flex; justify-content:space-between; }
+  .hl { background:#FFF2B3; border-radius:4px; }
+  .fact { background:#FFF6E5; border-radius:14px; padding:14px; margin:10px 0; font-size:21px; }
+  .sheet { position:absolute; inset:0; background:rgba(0,0,0,.4); display:flex; align-items:flex-end; }
+  .sheet > div { background:#fff; width:100%; border-radius:26px 26px 0 0; padding:20px 20px 30px; }
+  .search { display:flex; gap:8px; }
+  .search input { flex:1; }
+  .mic { width:72px; border-radius:14px; border:0; background:var(--g); color:#fff; font-size:30px; cursor:pointer; }
+  .logo { font-size:40px; font-weight:900; color:var(--g); letter-spacing:-.02em; }
+  .hello { display:flex; justify-content:space-between; align-items:center; }
+  .help { background:var(--g2); color:var(--g); border:0; border-radius:999px; padding:10px 14px; font-size:17px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .ok { font-size:60px; text-align:center; margin-top:10px; }
+  @media (max-width:820px) { .notes { width:100%; max-width:420px; } }
+  @media (max-width:440px) { .wrap { padding:0; } .phone { width:100vw; height:100vh; border:0; border-radius:0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="phone"><div class="scr" id="scr"></div><div id="layer"></div></div>
+  <aside class="notes">
+    <h1>File Lưu: clickable preview</h1>
+    <small>A Vietnamese-first sketch, nothing is saved. Tap the phone, or a step below to jump to it.</small>
+    <div id="steps"></div>
+    <h2>Notes</h2>
+    <small>
+      • <b>Male/female matters in Vietnamese.</b> Gender and birth year choose how the app addresses the user: Ông/Bà for 65+, Chú/Cô for 50–64, Anh/Chị for 35–49, “bạn” below that (proposed rule; let users change it in settings). Try different answers on the sign-up screen.<br>
+      • You can search without diacritics, so typing "so do" finds "sổ đỏ".<br>
+      • In the real app, voice recordings are transcribed (OpenAI, which supports Vietnamese) and Claude sorts each one into a category and pulls out the key fact (e.g. "Sổ đỏ → tủ gỗ"). In this preview, both steps are simulated.<br>
+      • The support Zalo number is a placeholder. Change <code>ZALO</code> in the file.
+    </small>
+  </aside>
+</div>
+<script>
+const ZALO = '09xx xxx xxx';           // ← số Zalo hỗ trợ của bạn
+const S = { screen:'qr', name:'Lan', gender:'nu', year:1956, decade:1950, mode:'audio', kind:'diary', qi:2, cat:null, query:'', sample:0 };
+const CATS = {
+  noi:  { i:'📍', n:'Đồ cất ở đâu' },
+  viec: { i:'✅', n:'Việc cần làm' },
+  mong: { i:'🌟', n:'Mong muốn' },
+  thuoc:{ i:'💊', n:'Thuốc & sức khỏe' },
+  nguoi:{ i:'👨‍👩‍👧', n:'Người thân' },
+  hoiky:{ i:'📖', n:'Hồi ký' },
+};
+const NOTES = [
+  { c:'noi',  t:'Sổ đỏ nhà để trong tủ gỗ phòng ngủ, ngăn trên cùng, bọc túi ni lông xanh.', f:'Sổ đỏ → tủ gỗ phòng ngủ, ngăn trên cùng', d:'12/12/2026', m:'🎙️ 0:24' },
+  { c:'noi',  t:'Nhẫn cưới với dây chuyền vàng cất trong hộp bánh quy, dưới đáy tủ quần áo.', f:'Vàng, nhẫn cưới → hộp bánh quy, đáy tủ quần áo', d:'02/12/2026', m:'🎙️ 0:18' },
+  { c:'thuoc',t:'Thuốc huyết áp uống một viên sau bữa sáng. Hết thuốc thì gọi con Hùng mua.', f:'Thuốc huyết áp → 1 viên sau ăn sáng', d:'28/11/2026', m:'🎙️ 0:15' },
+  { c:'mong', t:'Tết này muốn về quê Bến Tre thăm mộ ông bà, mang theo cả mấy đứa cháu.', f:'Tết: về Bến Tre thăm mộ ông bà', d:'20/11/2026', m:'🎥 0:41' },
+  { c:'viec', t:'Thứ Năm tuần sau đi khám mắt ở bệnh viện quận 5, tám giờ sáng.', f:'Thứ Năm 8:00 → khám mắt, BV quận 5', d:'18/11/2026', m:'🎙️ 0:12' },
+  { c:'nguoi',t:'Số điện thoại cháu Minh là không chín không tám, một hai ba, bốn năm sáu.', f:'Cháu Minh → 0908 123 456', d:'10/11/2026', m:'🎙️ 0:10' },
+];
+const SAMPLES = [
+  { c:'noi',  t:'Chìa khóa két sắt tôi để trong túi áo dài màu tím, treo trong tủ.', f:'Chìa khóa két sắt → túi áo dài tím, trong tủ' },
+  { c:'mong', t:'Sau này tôi muốn con cháu giữ lại căn nhà ở quê để làm nơi thờ cúng.', f:'Mong muốn: giữ nhà ở quê làm nơi thờ cúng' },
+  { c:'viec', t:'Mai nhớ đóng tiền điện, hóa đơn để trên bàn thờ.', f:'Mai: đóng tiền điện (hóa đơn trên bàn thờ)' },
+];
+const QS = ['{X} sinh ra ở đâu? Nhà lúc đó thế nào?', 'Món ăn {x} nhớ nhất hồi nhỏ là gì? Ai nấu?', 'Ngày cưới của {x} diễn ra thế nào?', '{X} muốn con cháu nhớ điều gì nhất về {x}?'];
+
+function age() { return 2026 - S.year; }
+function x() { const a = age(), m = S.gender === 'nam'; return a >= 65 ? (m ? 'ông' : 'bà') : a >= 50 ? (m ? 'chú' : 'cô') : a >= 35 ? (m ? 'anh' : 'chị') : 'bạn'; }
+function X() { const v = x(); return v[0].toUpperCase() + v.slice(1); }
+function q() { return QS[S.qi % QS.length].replace(/\{X\}/g, X()).replace(/\{x\}/g, x()); }
+function fold(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase(); }
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+
+const nav = on => `<div class="nav">
+  <button class="${on==='home'?'on':''}" data-go="home"><span>🏠</span>Trang chủ</button>
+  <button class="${on==='recall'?'on':''}" data-go="recall"><span>🧠</span>Nhớ lại</button>
+  <button class="${on==='support'?'on':''}" data-go="support"><span>💬</span>Hỗ trợ</button></div>`;
+
+const V = {
+  qr: () => `
+    <div style="text-align:center;margin-top:30px"><div class="logo">File Lưu</div>
+    <p class="s" style="font-size:20px">Nói ra, máy ghi lại.<br>Cần thì hỏi, máy nhắc lại.</p></div>
+    <div class="card diary" style="font-size:19px">🎁 <b>Miễn phí</b>: kể chuyện đời và ghi nhật ký bằng giọng nói. Không cần viết.</div>
+    <button class="btn pri" data-go="signup">Bắt đầu ngay</button>
+    <p class="s" style="text-align:center;margin-top:24px">Hoặc tải ứng dụng</p>
+    <div class="row"><button class="btn sec" style="font-size:18px"> App Store</button><button class="btn sec" style="font-size:18px">▶ Google Play</button></div>
+    <p class="s" style="text-align:center;font-size:15px">Mở từ mã QR trên danh thiếp hoặc tin nhắn Zalo / Messenger</p>`,
+
+  signup: () => `
+    <h2 class="t">Chào mừng!</h2><p class="s">Chỉ 3 câu, không cần mật khẩu.</p>
+    <div class="f">1. Tên gọi</div>
+    <input class="big" id="nm" value="${esc(S.name)}" placeholder="Ví dụ: Lan">
+    <div class="f">2. Giới tính</div>
+    <div class="gender"><button data-g="nam" class="${S.gender==='nam'?'on':''}">👨 Nam</button><button data-g="nu" class="${S.gender==='nu'?'on':''}">👩 Nữ</button></div>
+    <div class="f">3. Năm sinh</div>
+    <div>${[1940,1950,1960,1970,1980,1990].map(d => `<button class="chip ${S.decade===d?'on':''}" data-dec="${d}">${d===1990?'1990+':d+'s'}</button>`).join('')}</div>
+    <div class="years" style="margin-top:8px">${Array.from({length:10},(_,i)=>S.decade+i).map(y=>`<button data-y="${y}" class="${S.year===y?'on':''}">${y}</button>`).join('')}</div>
+    <details style="margin-top:16px;font-size:18px"><summary style="cursor:pointer;color:var(--mut)">Thêm Zalo / số điện thoại / email (không bắt buộc)</summary>
+      <input class="big" style="margin-top:8px;font-size:20px" placeholder="Số Zalo hoặc điện thoại"><input class="big" style="margin-top:8px;font-size:20px" placeholder="Email"></details>
+    <p class="s" style="font-size:15px;margin-top:16px">🔒 Lời kể chỉ ${x()} và người ${x()} gửi liên kết mới xem được.</p>
+    <button class="btn pri" data-go="home">Đồng ý và bắt đầu</button>`,
+
+  home: () => `
+    <div class="hello"><div style="font-size:24px;font-weight:800">Chào ${X()} ${esc(S.name)} 👋</div><button class="help" data-go="support">💬 Giúp</button></div>
+    <div class="card memo">
+      <div class="lab">📖 Hồi ký · câu ${S.qi + 1}</div>
+      <div class="q">${q()}</div>
+      <div class="row"><button class="btn sec" style="font-size:19px;min-height:60px">🔊 Nghe</button><button class="btn pri" style="font-size:19px;min-height:60px" data-rec="audio" data-kind="memo">🎙️ Kể</button></div>
+    </div>
+    <div class="card diary">
+      <div class="lab">📝 Nhật ký · điều cần nhớ</div>
+      <p style="margin:8px 0;font-size:18px">Nói ra là xong, ví dụ: <i>“Tôi cất sổ đỏ ở…”</i></p>
+      <button class="btn pri" data-rec="audio" data-kind="diary">🎙️ Ghi âm</button>
+      <button class="btn sec" data-rec="video" data-kind="diary">🎥 Quay video</button>
+    </div>${nav('home')}`,
+
+  rec: () => `<div class="rec">
+    ${S.mode === 'video' ? `<div class="cam">📷 Camera đang quay</div>` : `<div class="lab">${S.kind==='memo'?'Đang kể chuyện':'Đang ghi âm'}</div><div class="dot">🎙️</div>`}
+    <div class="timer" id="tm">0:00</div>
+    <p class="s">Cứ nói tự nhiên. 30 giây là đủ.</p>
+    <button class="btn red" data-go="work">⏹ Xong</button></div>`,
+
+  work: () => `<div class="spin"></div><p style="text-align:center">Đang chuyển lời nói thành chữ…</p>`,
+
+  saved: () => {
+    const n = S.kind === 'memo'
+      ? { c:'hoiky', t:'Tôi sinh ra ở Mỹ Tho, nhà mái lá gần chợ cá. Mỗi sáng mẹ gánh rau ra chợ…', f:'Hồi ký: tuổi thơ ở Mỹ Tho' }
+      : SAMPLES[S.sample % SAMPLES.length];
+    S.last = n;
+    return `<div class="ok">✅</div><h2 class="t" style="text-align:center">Đã lưu!</h2>
+    <div class="note"><div class="d" style="margin:0 0 8px">${CATS[n.c].i} ${CATS[n.c].n} · hôm nay</div>“${n.t}”</div>
+    <div class="fact">🧠 <b>Ghi nhớ:</b> ${n.f}</div>
+    <button class="btn zalo" data-go="share">📤 Gửi cho con cháu</button>
+    <button class="btn ghost" data-go="${S.kind==='memo'?'home':'recall'}">Xong</button>`;
+  },
+
+  recall: () => {
+    const qf = fold(S.query.trim());
+    const words = qf.split(/\s+/).filter(w => w.length > 1 && !['de','dau','o','cua','toi','nhu','the','nao','gi','la'].includes(w));
+    let list = NOTES.filter(n => !S.cat || n.c === S.cat);
+    if (words.length) list = list.filter(n => words.some(w => fold(n.t + ' ' + n.f).includes(w)));
+    const mark = s => words.length ? s.split(/(\s+)/).map(p => words.some(w => fold(p).includes(w)) ? `<span class="hl">${p}</span>` : p).join('') : s;
+    return `<h2 class="t">Nhớ lại</h2>
+    <div class="search"><input class="big" id="qq" value="${esc(S.query)}" placeholder="Hỏi: sổ đỏ để đâu?"><button class="mic" data-ask>🎙️</button></div>
+    <div style="margin:12px 0">${Object.entries(CATS).filter(([k])=>k!=='hoiky').map(([k,c]) => `<button class="chip ${S.cat===k?'on':''}" data-cat="${k}">${c.i} ${c.n}</button>`).join('')}</div>
+    ${words.length && list[0] ? `<div class="fact">💡 <b>${list[0].f}</b></div>` : ''}
+    ${list.map(n => `<div class="note"><div class="k">${CATS[n.c].i} ${mark(n.t)}</div><div class="d"><span>${n.d}</span><span>▶ ${n.m}</span></div></div>`).join('') || '<p class="s">Chưa tìm thấy. Thử hỏi bằng từ khác.</p>'}
+    ${nav('recall')}`;
+  },
+
+  support: () => `<h2 class="t">Cần giúp?</h2><p class="s">Nhắn cho chúng tôi, có người trả lời bằng tiếng Việt.</p>
+    <button class="btn zalo">💬 Zalo: ${ZALO}</button>
+    <button class="btn msg">Messenger</button>
+    <div class="card diary" style="font-size:18px"><b>Mẹo:</b> Bấm “Ghi âm”, nói điều cần nhớ. Muốn tìm lại thì vào “Nhớ lại” và hỏi.</div>
+    ${nav('support')}`,
+};
+
+const SHEET = () => `<div class="sheet" data-close><div>
+  <div class="lab" style="margin-bottom:6px">Gửi bản ghi này qua</div>
+  <button class="btn zalo">Zalo</button><button class="btn msg">Messenger</button>
+  <div class="row"><button class="btn sec" style="font-size:18px">✉️ Email</button><button class="btn sec" style="font-size:18px">🔗 Chép liên kết</button></div>
+  <p class="s" style="font-size:15px;margin:6px 0 0">Chỉ người có liên kết mới xem được. ${X()} có thể tắt liên kết bất cứ lúc nào.</p>
+  <button class="btn ghost" data-close>Đóng</button></div></div>`;
+
+const STEPS = [
+  ['qr', '1 · Scan the QR', 'From a business card or a Zalo/Messenger link. One button to start; App Store/Play badges for later.'],
+  ['signup', '2 · Sign up in 3 answers', 'Name, male/female, birth year (two taps). Zalo, phone and email are optional. No password.'],
+  ['home', '3 · Home', 'Top: a life-story question (Listen / Tell). Bottom: diary, with Voice as the main button and Video as the second.'],
+  ['recall', '4 · Recall', 'Ask by voice or text, with or without diacritics. Categories: where things are kept, to-dos, wishes, medicine, family.'],
+  ['support', '5 · Help', 'Your Zalo number for support, plus Messenger.'],
+];
+
+let timer;
+function go(s) {
+  clearInterval(timer);
+  if (s === 'signup' || S.screen === 'signup') { const nm = document.getElementById('nm'); if (nm) S.name = nm.value || 'Lan'; }
+  S.screen = s;
+  document.getElementById('layer').innerHTML = '';
+  if (s === 'share') { document.getElementById('layer').innerHTML = SHEET(); return; }
+  document.getElementById('scr').innerHTML = V[s]();
+  document.getElementById('scr').scrollTop = 0;
+  document.getElementById('steps').innerHTML = STEPS.map(([k, t, d]) => `<div class="step ${k===s?'on':''}" data-go="${k}"><b>${t}</b>${d}</div>`).join('');
+  if (s === 'rec') { let n = 0; timer = setInterval(() => { n++; const el = document.getElementById('tm'); if (el) el.textContent = Math.floor(n/60) + ':' + String(n%60).padStart(2,'0'); }, 1000); }
+  if (s === 'work') setTimeout(() => go('saved'), 1600);
+  if (s === 'saved' && S.kind === 'diary') { NOTES.unshift({ ...S.last, d:'hôm nay', m:(S.mode==='video'?'🎥':'🎙️')+' 0:20' }); S.sample++; }
+  if (s === 'saved' && S.kind === 'memo') S.qi++;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go],[data-g],[data-dec],[data-y],[data-rec],[data-cat],[data-ask],[data-close]');
+  if (!t) return;
+  const nm = document.getElementById('nm'); if (nm) S.name = nm.value || 'Lan';
+  if (t.dataset.close !== undefined) { if (e.target === t) document.getElementById('layer').innerHTML = ''; return; }
+  if (t.dataset.go) return go(t.dataset.go);
+  if (t.dataset.g) { S.gender = t.dataset.g; return go('signup'); }
+  if (t.dataset.dec) { S.decade = +t.dataset.dec; S.year = S.decade + 5; return go('signup'); }
+  if (t.dataset.y) { S.year = +t.dataset.y; return go('signup'); }
+  if (t.dataset.rec) { S.mode = t.dataset.rec; S.kind = t.dataset.kind; return go('rec'); }
+  if (t.dataset.cat) { S.cat = S.cat === t.dataset.cat ? null : t.dataset.cat; S.query = ''; return go('recall'); }
+  if (t.dataset.ask !== undefined) { S.query = 'sổ đỏ để đâu'; S.cat = null; return go('recall'); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'qq') { S.query = e.target.value; const pos = e.target.selectionStart; go('recall'); const el = document.getElementById('qq'); el.focus(); el.setSelectionRange(pos, pos); }
+});
+go(location.hash.slice(1) in V ? location.hash.slice(1) : 'qr');
+</script>
+</body>
+</html>

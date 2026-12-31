@@ -161,3 +161,26 @@ No secrets in this file. Keys and passwords live only in Vercel env vars and App
 - Home-screen name follows the storyteller's language: vi "Hồi Ký", ja "DENKI", en "HistoryMemo" (`HOME_NAME` in app.js + join.html, `NAMES` in api/manifest.js; iPhone reads the apple-mobile-web-app-title meta, Android the manifest). Avoided "Chuyện Đời": without accents it reads "chuyển đổi" and App Store search for it returns converter apps; "hồi ký" had no memoir app.
 - Join "ready" page: "Send the link to myself" (share sheet: Zalo, messages, email), the icon name, and links to the iPhone/Android guide PDFs.
 - Checked on the mock server: Vietnamese QR → form (Vietnamese pre-ticked) → link → app opens in Vietnamese, address keeps ?k=, iPhone title "Hồi Ký", manifest short_name "Hồi Ký".
+
+## 2026-12-30/31: "File Lưu" idea: research, preview, name checks (in progress)
+- Idea: a Vietnamese-first memory app for low-income families, older people and people with memory problems. Life-story question on top; voice/video diary below, auto-transcribed into categorised notes you can ask about later ("sổ đỏ để đâu?"). QR sign-up (name, Nam/Nữ, birth year), share by Zalo/Messenger/email, support via the user's Zalo.
+- Research (4 areas): `reports/File Lưu app market research.md`, notes in `research_notes/File Lưu app market research/`. Main points:
+  - **Name:** FILELU is a registered US mark for cloud storage (reg. 7036482, class 42). "File Lưu" also reads as "save file" and is likely too descriptive to register. Recommendation: rename.
+  - **Price:** $3.99 is too high in Vietnam. Free voice; 25,000₫/month or 249,000₫/year; 49,000₫ family plan; $2.99–3.99 abroad.
+  - **Cost:** about $0.06/month per voice user, $32/month fixed.
+  - **Law:** Vietnam's data law (PDPL 2026) means a cross-border transfer dossier within 60 days of launch. Don't market it as a medical or schizophrenia app.
+  - **Users:** Zalo first; the adult child is the one who installs and pays.
+- Built:
+  - `marketing/fileluu/preview.html`: clickable Vietnamese preview. Forms of address come from gender + birth year (Ông/Bà, Chú/Cô, Anh/Chị, bạn). Recall search works without diacritics. Zalo support number is a placeholder (`ZALO`).
+  - `marketing/fileluu/plan.html` + `plan.pdf`: one-page plan map of the user's 18 notes.
+  - `marketing/fileluu/screens/*.png`: phone screenshots. 1–4 and 6 are good; 5-saved and 7-share need retaking.
+- Name checks, 31 Dec:
+  - .com free (RDAP 404): nholuu, sotaynho, nhatkyluu, fileluu. No .vn DNS for any of them (VNNIC not checked).
+  - USPTO: FILELU confirmed LIVE/REGISTERED (serial 97323499, class 42, 2023-04-25); "fileluu" = no results. Further queries were rate-limited.
+  - WIPO Brand DB: FILELU confirmed; "fileluu" = no results. Nhớ Lưu / Sổ Tay Nhớ / Nhật Ký Lưu are NOT yet checked (the search stopped working).
+  - IP Vietnam (wipopublish.ipvietnam.gov.vn): returns 403 from outside Vietnam, so it must be checked by hand or by someone in Vietnam.
+- Where we left off:
+  1. Finish the WIPO/USPTO searches for the 3 new names.
+  2. Retake screenshots 5 and 7.
+  3. Turn the report into HTML + PDF with a "what the build looks like" appendix (screens + architecture on the HistoryMemo stack).
+  4. The user picks the name.

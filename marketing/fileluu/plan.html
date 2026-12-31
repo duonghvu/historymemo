@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File Lưu – plan map</title>
+<style>
+  @page { size: A3 landscape; margin: 10mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font: 14px/1.45 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #1d2421; background: #f4f1ea; }
+  h1 { margin: 0; font-size: 26px; }
+  .sub { color: #5d6b66; margin: 4px 0 18px; }
+  .flow { display: flex; gap: 8px; align-items: stretch; margin-bottom: 20px; flex-wrap: wrap; }
+  .flow div { flex: 1; min-width: 120px; background: #0E7C66; color: #fff; border-radius: 12px; padding: 10px 12px; position: relative; font-weight: 600; }
+  .flow div small { display: block; font-weight: 400; opacity: .85; }
+  .flow div:not(:last-child)::after { content: "➜"; position: absolute; right: -14px; top: 50%; transform: translateY(-50%); color: #0E7C66; font-size: 18px; z-index: 1; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .box { background: #fff; border-radius: 14px; padding: 14px 16px; border-top: 6px solid var(--c); }
+  .box h2 { margin: 0 0 8px; font-size: 17px; color: var(--c); }
+  .box ul { margin: 0; padding-left: 18px; }
+  .box li { margin: 3px 0; }
+  .n { display: inline-block; min-width: 22px; height: 22px; border-radius: 11px; background: var(--c); color: #fff; font-size: 12px; font-weight: 700; text-align: center; line-height: 22px; margin-right: 4px; padding: 0 5px; }
+  .warn { background: #fdecea; border-radius: 8px; padding: 6px 8px; margin-top: 8px; }
+  .ok { background: #e6f4f0; border-radius: 8px; padding: 6px 8px; margin-top: 8px; }
+  table { border-collapse: collapse; width: 100%; margin-top: 6px; font-size: 13px; }
+  td, th { border-bottom: 1px solid #eee; padding: 4px 4px; text-align: left; }
+  .foot { color: #5d6b66; font-size: 12px; margin-top: 14px; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<h1>File Lưu: plan map (from your 18 notes)</h1>
+<div class="sub">Vietnamese first · low-income families, older people, people with memory problems · life story on top, diary below · research as of 30 Dec 2026. Numbers in circles match your notes.</div>
+
+<div class="flow">
+  <div><span class="n" style="background:#fff;color:#0E7C66">1</span> Scan QR<small>card, Zalo or Messenger link</small></div>
+  <div><span class="n" style="background:#fff;color:#0E7C66">2</span> Install<small>web icon now; App Store / Play later</small></div>
+  <div><span class="n" style="background:#fff;color:#0E7C66">3</span> 3 answers<small>name · Nam/Nữ · birth year</small></div>
+  <div><span class="n" style="background:#fff;color:#0E7C66">5</span> Hồi ký question<small>top of screen</small></div>
+  <div><span class="n" style="background:#fff;color:#0E7C66">6</span> Diary: voice / video<small>auto-transcribed, sorted</small></div>
+  <div>🧠 Nhớ lại<small>“sổ đỏ để đâu?”</small></div>
+  <div><span class="n" style="background:#fff;color:#0E7C66">4</span> Share<small>Zalo · Messenger · email</small></div>
+</div>
+
+<div class="grid">
+  <div class="box" style="--c:#0E7C66">
+    <h2>📱 Product</h2>
+    <ul>
+      <li><span class="n">1</span>QR → one-button sign-up, no password. Link carries the private key (as HistoryMemo does).</li>
+      <li><span class="n">2</span>Start as a web app (PWA) via QR; stores later (Apple $99/yr, Google $25 once).</li>
+      <li><span class="n">3</span><b>Male/female matters</b>: Vietnamese has no neutral “you”. Gender + birth year pick Ông/Bà, Chú/Cô, Anh/Chị or bạn; let users change it.</li>
+      <li><span class="n">4</span>Share one recording by private link; the owner can switch it off.</li>
+      <li><span class="n">6</span>Voice first (cheap), video second. Categories: 📍 where things are kept · ✅ to-do · 🌟 wishes · 💊 medicine · 👨‍👩‍👧 family · 📖 life story.</li>
+      <li>Recall works best as <b>tap a category / suggestion</b> (cue-based), not only free search: recall without cues is the weakest memory skill in schizophrenia.</li>
+    </ul>
+  </div>
+
+  <div class="box" style="--c:#b5651d">
+    <h2>🏷️ Name & trademark</h2>
+    <ul>
+      <li>fileluu.com, fileluu.net/.app, file-luu.com: <b>free</b>. fileluu.vn: probably free, check at vnnic.vn.</li>
+      <li class="warn">⚠️ <b>FILELU</b> is a registered US trademark (reg. 7036482, cloud storage, class 42) and FileLu's app shows up when Vietnamese users search “file luu” on Google Play.</li>
+      <li>“File Lưu” = “save file”: sounds like a storage tool and is likely too descriptive to register in Vietnam.</li>
+      <li class="ok">Free alternatives: <b>nholuu.com</b> (Nhớ Lưu), <b>sotaynho.com</b> (Sổ Tay Nhớ), luunho.com, nhatkyluu.com. hoiky.com is for sale.</li>
+      <li>Trademark fees: Vietnam ≈ 1.36M₫ per class (+ local agent fees); USPTO $350 per class.</li>
+    </ul>
+  </div>
+
+  <div class="box" style="--c:#7a4bbf">
+    <h2>⚖️ Law & registration <span class="n">7</span><span class="n">16</span><span class="n">17</span></h2>
+    <ul>
+      <li>Vietnam's personal data law (PDPL 91/2025) and Decree 356/2025 have applied since 1 Jan 2026.</li>
+      <li><b>Cloud outside Vietnam = cross-border transfer</b> → file a dossier with the Ministry of Public Security (A05) within 60 days.</li>
+      <li><b>Health data is sensitive.</b> Market it as a “sổ tay trí nhớ” (memory notebook), not as treatment. Avoid words like “bệnh nhân” (patient) or “chữa” (treat).</li>
+      <li>No Vietnamese licence or company needed for a small, private-sharing app (Decree 147 applies at 100k+ visits a month).</li>
+      <li>Tax: 10% VAT + 5% corporate tax on Vietnamese revenue; if a store withholds it, no registration is needed.</li>
+      <li>A Vietnamese company later costs ≈ $300–500 in fees and takes 2–4 months.</li>
+    </ul>
+  </div>
+
+  <div class="box" style="--c:#1f6fb2">
+    <h2>💸 Cost per user <span class="n">8</span><span class="n">10</span><span class="n">12</span><span class="n">15</span></h2>
+    <table>
+      <tr><th>User</th><th>/month</th></tr>
+      <tr><td>Light, voice only</td><td>≈ $0.06 (1,600₫)</td></tr>
+      <tr><td>Typical</td><td>$0.12–0.21</td></tr>
+      <tr><td>Heavy video 720p</td><td>≈ $0.30, growing each year</td></tr>
+    </table>
+    <ul>
+      <li>Transcription costs $0.003/min (OpenAI mini). Claude sorting costs ≈ $0.0004 per diary.</li>
+      <li>Storage: voice ≈ 75 MB/yr, video ≈ 4.7 GB/yr per user → keep video capped at 720p.</li>
+      <li>Fixed costs ≈ $32/month: hosting, Apple account, Zalo OA, domain.</li>
+      <li class="ok"><b>Free tier:</b> voice free with no time limit, up to 30 minutes of transcription a month (≈ $0.10 per user at most).</li>
+    </ul>
+  </div>
+
+  <div class="box" style="--c:#c0392b">
+    <h2>🏷️ Price <span class="n">13</span><span class="n">14</span></h2>
+    <ul>
+      <li class="warn">$3.99 ≈ 104,000₫: <b>too high</b> here. The average wage is 8.4M₫ a month and pensions are 5.7–6.7M₫.</li>
+      <li>Free: voice diary + life-story questions.</li>
+      <li><b>25,000₫/month</b> or 249,000₫/year: video plus more transcription.</li>
+      <li><b>49,000₫ family plan</b>, paid by a son or daughter (as a gift).</li>
+      <li>Abroad (US/Japan Vietnamese families): <b>$2.99–3.99</b> through regional store pricing.</li>
+      <li>Selling on the web via VietQR or MoMo avoids the 15–30% store cut.</li>
+      <li>One paying user covers about 8–13 free voice users; about 40–50 paying users cover the fixed costs.</li>
+    </ul>
+  </div>
+
+  <div class="box" style="--c:#2c3e50">
+    <h2>📣 Users, growth & support <span class="n">9</span><span class="n">11</span><span class="n">18</span></h2>
+    <ul>
+      <li>Zalo ≈ 79–83M users; <b>14M already speak to type</b> (Sep 2026). Zalo's own voice-to-text is the main substitute.</li>
+      <li>Only ≈ 22% of older people use a smartphone regularly, so <b>the first user is the son or daughter</b>, who sets it up for the parent.</li>
+      <li>Nothing in Vietnam combines voice notes, “where did I put it” recall, life-story questions and Zalo sharing. StoryWorth and Remento don't speak Vietnamese and cost ≈ $99 a year.</li>
+      <li>Word of mouth: Zalo family groups; the elderly association (Hội Người cao tuổi), which runs Zalo/smartphone classes (Decision 379/QĐ-TTg); pagodas and churches.</li>
+      <li>Ads, if needed: Facebook in Vietnam costs ≈ $1–2.60 per 1,000 views.</li>
+      <li><span class="n">18</span>Support via your Zalo number, shown in the app.</li>
+    </ul>
+  </div>
+</div>
+<div class="foot">Sources and details: historymemo/reports/File Lưu app market research.md · Preview: historymemo/marketing/fileluu/preview.html · Not legal advice: confirm the data-law points with a Vietnamese lawyer.</div>
+</body>
+</html>
