@@ -184,3 +184,16 @@ No secrets in this file. Keys and passwords live only in Vercel env vars and App
   2. Retake screenshots 5 and 7.
   3. Turn the report into HTML + PDF with a "what the build looks like" appendix (screens + architecture on the HistoryMemo stack).
   4. The user picks the name.
+
+## 2026-12-31: name checks done (TMview), report as HTML + PDF
+- TMview (tmdn.org) includes Vietnam's register (IP-VIETNAM). The IP Vietnam site itself returns 403 from abroad, and WIPO/USPTO rate-limit headless searches.
+  - **Nhớ Lưu:** "nholuu" = no rows; "nhớ lưu" = 5 unrelated longer marks. Clear so far.
+  - **Sổ Tay Nhớ:** "sotaynho" = no rows; "so tay nho" = word fragments in BR/JP/PT only. Clear so far, but descriptive.
+  - **Nhật Ký Lưu:** no rows. Clear so far, but descriptive.
+  - **FILELU:** confirmed LIVE on USPTO (97323499 / reg. 7036482, class 42).
+  - **Lưu Trữ** (user's new idea): luutru.com is taken (2010, for sale on Nameshift), and "lưu trữ" is the generic word for storage. Avoid.
+  - Recommendation: **Nhớ Lưu** (nholuu.com free). A Vietnamese IP agent should run the full IP Vietnam search before filing.
+- Report updated: "Update 31 December: name checks" section, plus an "Appendix: what the build looks like" (7 phone screens, reuse-vs-new architecture table, 4-week order of work).
+- Report exported: `reports/File Lưu app market research.{md,html,pdf}` (10 pages).
+- Screens retaken: `marketing/fileluu/screens/5-saved.png`, `7-share.png`. For preview screenshots, hide `.notes` rather than removing it, because `go()` writes to `#steps`.
+- Helper tools now live outside the repo in `../.tools/` (cdp.mjs headless Chrome, md2html.mjs), because the scratchpad gets wiped.

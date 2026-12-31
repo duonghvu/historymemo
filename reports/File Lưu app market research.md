@@ -16,6 +16,20 @@ The fix is a name built on memory words. Several are free as .com: **nholuu.com 
 
 Trademark costs are small. Vietnam's state fees for one class come to about **1,000,000₫ at filing plus 360,000₫ at grant (≈US$55)**, plus 730,000₫ for each extra class. A 50% discount ends 31 December 2026, but it saves only about 135,000₫ ([Luật Việt An](https://luatvietan.vn/chi-phi-dang-ky-nhan-hieu-2027.html)). A foreign applicant without a Vietnamese presence must file through a licensed IP agent, whose fee will exceed the state fees. Examination now runs an estimated 4–9 months under the amended IP law ([Global Law Experts](https://globallawexperts.com/how-to-register-a-trademark-in-vietnam-2026-fast-track-steps-timelines-costs-checklist/)). The USPTO charges **$350 per class** ([USPTO](https://www.uspto.gov/trademarks/fees-payment-information/summary-2025-trademark-fee-changes)). The cheapest route covering both countries is a US filing in Classes 9 and 42 ($700), followed by a Madrid designation of Vietnam ([WIPO Madrid](https://www.wipo.int/madrid/en/how_to/file/)).
 
+## Update 31 December: name checks run
+
+Searches run in a headless browser on 31 December 2026. TMview (tmdn.org) includes Vietnam's register (IP-VIETNAM) as well as the US, Japan, WIPO and about 75 other offices. The IP Vietnam site itself (wipopublish.ipvietnam.gov.vn) refuses connections from outside Vietnam (HTTP 403).
+
+| Name | .com | USPTO (US) | TMview, incl. Vietnam | Verdict |
+|---|---|---|---|---|
+| **File Lưu** | fileluu.com free | **FILELU: LIVE, registered** (serial 97323499, reg. 7036482, class 42, 25 Apr 2023); "fileluu" = no results | FILELU also listed by WIPO Brand DB (owner FILELU, LLC, USA) | Conflict risk + descriptive. Avoid |
+| **Nhớ Lưu** | nholuu.com free | not run (rate-limited) | "nholuu" = **no rows**. "nhớ lưu" = 5 hits, all unrelated longer marks that only contain both words (e.g. "Lưu Hiệp Thành AAA Hương Nho", 2007, expired) | **Clear so far** |
+| **Sổ Tay Nhớ** | sotaynho.com free | not run | "sotaynho" = **no rows**. "so tay nho" = 24 hits in Brazil, Japan and Portugal, none in Vietnam, word fragments only | Clear so far, but descriptive ("memory notebook") |
+| **Nhật Ký Lưu** | nhatkyluu.com free | not run | "nhatkyluu" and "nhat ky luu" = **no rows** | Clear so far, but descriptive ("kept diary") |
+| **Lưu Trữ** | luutru.com **taken**: registered 2010, parked for sale on Nameshift | not run | not run (rate-limited) | Generic word for "storage / archive": cannot be a trademark, and app-store searches will show storage apps. Avoid |
+
+None of the four candidate .vn names has DNS, but VNNIC was not queried. **Nhớ Lưu** is the strongest candidate: memorable, not a dictionary phrase, the .com is free, and TMview shows no conflicts. Before filing, a Vietnamese IP agent should still run a full similarity search at IP Vietnam (classes 9, 42, 45).
+
 ## Real demand, no direct competitor, and the adult child is the real customer
 
 The memory problem is real and large. About **70–80% of people with schizophrenia have clinically significant cognitive impairment** ([PMC11880602](https://pmc.ncbi.nlm.nih.gov/articles/PMC11880602); [PMC6829172](https://pmc.ncbi.nlm.nih.gov/articles/PMC6829172)), so the user's "up to ~80%" figure holds. The deficits fall hardest on free recall and working memory, while recognition is less affected ([Aleman et al., AJP 1999](https://psychiatryonline.org/doi/10.1176/ajp.156.9.1358)). That has a direct design consequence. Users should *recognise* answers from category tiles (Giấy tờ, Đồ quý, Thuốc, Việc cần làm, Kỷ niệm: documents, valuables, medicine, to-dos, memories) instead of having to remember what to search for. Screens should hold one step each, and errors should be impossible ("errorless learning", which works specifically for memory-impaired schizophrenia patients: [Psychological Medicine](https://www.cambridge.org/core/journals/psychological-medicine/article/errorless-learning-and-the-cognitive-rehabilitation-of-memoryimpaired-schizophrenic-patients/EA4D4103756B1F2B2E607AF95B051D8F)). External aids such as diaries and checklists are an established compensatory strategy in psychosis ([PMC7345816](https://pmc.ncbi.nlm.nih.gov/articles/PMC7345816)). A 52-person RCT found that a **digital voice-recorder app** helped older adults with MCI or mild dementia ([PubMed 34786698](https://pubmed.ncbi.nlm.nih.gov/34786698/)), which is exactly File Lưu's model.
@@ -113,7 +127,7 @@ The economics are not the risk: a voice-first memory app costs pennies per user,
 ### Next steps
 
 1. Pick the brand: shortlist Nhớ Lưu, Sổ Tay Nhớ and a Hồi Ký sub-brand. Register the .com names (and fileluu.com as a redirect) this week, and check the hoiky.com asking price at HugeDomains.
-2. Run trademark searches by hand on IP Vietnam WIPO Publish, the WIPO Global Brand Database and USPTO for the shortlist and for FILELU/FILELUU (Classes 9, 42, 45), and confirm FILELU's status in USPTO TSDR.
+2. Trademark: FILELU confirmed live on USPTO (31 Dec), and TMview shows no conflicts for Nhớ Lưu, Sổ Tay Nhớ or Nhật Ký Lưu (see the update above). Still to do: USPTO for the shortlist, and a full similarity search at IP Vietnam by a local IP agent for the chosen name (classes 9, 42, 45).
 3. Confirm fileluu.vn and the shortlisted .vn names at vnnic.vn or tenten.vn.
 4. Record 30–50 clips of elderly northern, central and southern speakers. Score gpt-4o-mini-transcribe, gpt-transcribe and Google Chirp on them before choosing a vendor.
 5. Build the pilot PWA:
@@ -128,3 +142,31 @@ The economics are not the risk: a voice-first memory app costs pennies per user,
 8. Pilot with 20–50 families through relatives and one Elderly Association branch. Track weekly recordings per user, recall use and the share-to-sign-up rate.
 9. Pull Google Trends and Keyword Planner volumes for the Vietnamese keywords above to plan content.
 10. Add store listings (Google Play first) and paid tiers once about 40–50 users are willing to pay 25,000₫. Then plan the move off Apps Script and onto R2 storage before reaching a few thousand users.
+
+## Appendix: what the build looks like
+
+The preview is `marketing/fileluu/preview.html`, clickable and in Vietnamese. Transcription and sorting are simulated in it. Screens:
+
+| | | | |
+|---|---|---|---|
+| ![QR start](../marketing/fileluu/screens/1-qr.png) | ![Sign-up](../marketing/fileluu/screens/2-signup.png) | ![Home](../marketing/fileluu/screens/3-home.png) | ![Recording](../marketing/fileluu/screens/4-record.png) |
+| 1. QR start | 2. Sign-up: name, Nam/Nữ, birth year | 3. Home: life story on top, diary below | 4. Recording |
+| ![Saved](../marketing/fileluu/screens/5-saved.png) | ![Recall](../marketing/fileluu/screens/6-recall.png) | ![Share](../marketing/fileluu/screens/7-share.png) | |
+| 5. Saved: transcript, category, key fact | 6. Nhớ lại: "sổ đỏ để đâu?" | 7. Share by Zalo / Messenger / email | |
+
+**How it would be built.** Most pieces already exist in HistoryMemo:
+
+| Layer | Reused from HistoryMemo | New for the memory app |
+|---|---|---|
+| Phone (PWA) | QR join page, private-key link, recorder (voice/video), offline-safe resumable upload, home-screen guides | Vietnamese-only UI, diary mode, category tiles, Nhớ lại search (works without diacritics), read-back after saving |
+| Vercel API | `api/gas.js` proxy, `api/join.js`, `api/manifest.js` (home-screen name), push | Revocable share links |
+| Apps Script | accounts, per-user Drive folder, `stories.json`, hourly transcription | Diary log `memory.json`; Claude Haiku sorts each note into a category and pulls out the key fact; recall endpoint |
+| AI | OpenAI transcription (supports Vietnamese) | gpt-4o-mini-transcribe at $0.003/min; Claude Haiku ≈ $0.0004 per note; embeddings later for "similar memories" |
+| Storage | Shared Drive per user | Voice ≈ 75 MB/year/user. Move to Cloudflare R2 at a few thousand users |
+
+**Rough order of work (estimate):**
+1. Week 1: Vietnamese UI, sign-up with forms of address, diary recording reusing the recorder.
+2. Week 2: transcription + Claude sorting into categories, read-back screen.
+3. Week 3: Nhớ lại search, share links, Zalo support button, privacy notice and consent.
+4. Week 4: pilot with 10–20 families; test transcription on elderly northern, central and southern voices.
+5. Later: store listings, paid tiers, R2 storage.
