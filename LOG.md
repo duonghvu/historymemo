@@ -197,3 +197,18 @@ No secrets in this file. Keys and passwords live only in Vercel env vars and App
 - Report exported: `reports/File Lưu app market research.{md,html,pdf}` (10 pages).
 - Screens retaken: `marketing/fileluu/screens/5-saved.png`, `7-share.png`. For preview screenshots, hide `.notes` rather than removing it, because `go()` writes to `#steps`.
 - Helper tools now live outside the repo in `../.tools/` (cdp.mjs headless Chrome, md2html.mjs), because the scratchpad gets wiped.
+
+## 2027-01-01: Nhớ Lưu deep check + storage, privacy and cost research
+- Report: `reports/Nhớ Lưu name and storage costs.{md,html,pdf}` (6 pages); notes and `runway_model.py` in `research_notes/Nhớ Lưu name and storage costs/`.
+- **Name:** usable.
+  - No NHỚ LƯU / NHOLUU mark found in TMview (includes Vietnam, EU, Australia) or USPTO (typed search: nholuu and nholu* = none; "nho luu" = 48 single-word hits only).
+  - No app with this name on the App Store (VN, US, JP, AU) or Google Play VN; no business found.
+  - Domains: nholuu.com, nho-luu.com, .net, .org, .app, .dev, .io, .co are unregistered; .vn has no name servers (whois blocked).
+  - Handles: @nholuu is free on X, TikTok and GitHub; taken by private individuals on Facebook, Instagram and YouTube, so use @nholuu.app there.
+  - Meaning: no rude meaning found. Watch-outs: Lưu is a surname; without accents "nho" can read as nhọ (bad luck); English speakers may say "no loo"; "luu" = bone in Finnish and Estonian. Always show the accents.
+  - Not checked: WIPO, J-PlatPat, KIPRIS, IP Vietnam phonetic search, VN business register. Use a Vietnamese IP agent.
+- Preview renamed to Nhớ Lưu (`marketing/fileluu/preview.html`, screen 1 retaken).
+- **"$300/month for a Shared Drive" is wrong.** Shared drives are included in every Business plan (Starter $7/30 GB, Standard $14/2 TB, Plus $22/5 TB per user). $300 is the optional 10 TB storage add-on. The current setup costs about $14–34/month.
+- **Storage:** Drive is fine for the live files but must not be the only copy: a lapsed Workspace deletes shared drives within about 90 days, and regions are US/EU only. Add a separately billed archive (GCS Archive in Singapore or Backblaze B2) with checksums. Shared drive limit: 1M items.
+- **Retention promise:** keep while the account is active, plus at least 10 years after it lapses, with a named memory keeper, free export and 180 days' notice before any shutdown. Deletion within 20 days of a request (Vietnam's data law).
+- **Costs:** about $43/month at 100 users, $120 at 1k, $940 at 10k. Transcription (about $0.08 per user per month) costs more than storage. Break-even: about 12–16% of users paying 25,000₫, or about 3–4% paying $3.99. Make voice the default (video multiplies storage).
